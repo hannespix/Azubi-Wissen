@@ -2,7 +2,7 @@
 // Nicht von Hand bearbeiten. Das Werkzeug liest nur diese Datei — es prüft
 // selbst nichts im Netz (Zero-Trust). Neu erzeugen: siehe README „Aktualität“.
 window.PRUEFSTAND = {
- "geprueft": "2026-11-30",
+ "geprueft": "2026-12-07",
  "zaehlung": {
   "aktuell": 126,
   "weitergeleitet": 14,
@@ -113,6 +113,11 @@ window.PRUEFSTAND = {
    "art": "link",
    "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=jlr-NNLBW00007D10&query=JURISLINK%3A%22FWerkGartAusbV+BW%22"
   },
+  "gewerbeaufsicht-rb-freiburg": {
+   "status": "alt",
+   "art": "intern",
+   "hinweis": "Stand 12/2010 — keine Online-Fassung zum Vergleich; beim Herausgeber (RP Freiburg) nach einer neueren Fassung fragen"
+  },
   "antrag-ausbildungsstaette-gartenbau": {
    "status": "aktuell"
   },
@@ -122,10 +127,11 @@ window.PRUEFSTAND = {
   "rp-anerkennung": {
    "status": "aktuell"
   },
-  "gewerbeaufsicht-rb-freiburg": {
-   "status": "alt",
-   "art": "intern",
-   "hinweis": "Stand 12/2010 — keine Online-Fassung zum Vergleich; beim Herausgeber (RP Freiburg) nach einer neueren Fassung fragen"
+  "gesetz-arbzg": {
+   "status": "aktuell"
+  },
+  "gesetz-burlg": {
+   "status": "aktuell"
   },
   "gesetz-bbig": {
    "status": "aktuell"
@@ -134,12 +140,6 @@ window.PRUEFSTAND = {
    "status": "aktuell"
   },
   "gesetz-entgfg": {
-   "status": "aktuell"
-  },
-  "gesetz-burlg": {
-   "status": "aktuell"
-  },
-  "gesetz-arbzg": {
    "status": "aktuell"
   },
   "gesetz-gaertnausbv": {
@@ -166,78 +166,78 @@ window.PRUEFSTAND = {
   "gesetz-sgb9": {
    "status": "aktuell"
   },
-  "ausbv-landwirt": {
-   "status": "geaendert",
-   "art": "gesetz",
-   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026"
-  },
-  "ausbv-fischwirt": {
-   "status": "aktuell"
-  },
   "gesetz-bafoeg": {
-   "status": "aktuell"
-  },
-  "gesetz-tzbfg": {
-   "status": "aktuell"
-  },
-  "ausbv-winzer": {
    "status": "aktuell"
   },
   "gesetz-aevo": {
    "status": "aktuell"
   },
-  "ausbv-pferdewirt": {
+  "ausbv-landwirt": {
+   "status": "geaendert",
+   "art": "gesetz",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026"
+  },
+  "gesetz-tzbfg": {
    "status": "aktuell"
   },
   "ausbv-tierwirt": {
    "status": "aktuell"
   },
+  "ausbv-winzer": {
+   "status": "aktuell"
+  },
+  "ausbv-fischwirt": {
+   "status": "aktuell"
+  },
+  "ausbv-pferdewirt": {
+   "status": "aktuell"
+  },
   "ausbv-brenner": {
-   "status": "aktuell"
-  },
-  "ausbv-milchw-laborant": {
-   "status": "aktuell"
-  },
-  "ausbv-forstwirt": {
-   "status": "aktuell"
-  },
-  "ausbv-revierjaeger": {
-   "status": "aktuell"
-  },
-  "ausbv-hauswirtschafter": {
    "status": "aktuell"
   },
   "ausbv-agrarservice": {
    "status": "aktuell"
   },
-  "ausbv-hufbeschlag": {
-   "status": "aktuell"
-  },
-  "ausbv-milchtechnologe": {
+  "ausbv-forstwirt": {
    "status": "aktuell"
   },
   "ausbv-pflanzentechnologe": {
    "status": "aktuell"
   },
-  "gesetz-dsgvo": {
+  "ausbv-milchtechnologe": {
    "status": "aktuell"
   },
-  "ba-reha": {
+  "ausbv-revierjaeger": {
+   "status": "aktuell"
+  },
+  "ausbv-milchw-laborant": {
+   "status": "aktuell"
+  },
+  "ausbv-hufbeschlag": {
+   "status": "aktuell"
+  },
+  "ausbv-hauswirtschafter": {
+   "status": "aktuell"
+  },
+  "gesetz-dsgvo": {
    "status": "aktuell"
   },
   "ba-berufenet": {
    "status": "aktuell"
   },
+  "ba-bab": {
+   "status": "aktuell"
+  },
   "berichtsheft-gaertner": {
+   "status": "aktuell"
+  },
+  "ba-berufetv": {
    "status": "aktuell"
   },
   "berichtsheft-galabau": {
    "status": "aktuell"
   },
-  "svlfg-checklisten": {
-   "status": "aktuell"
-  },
-  "ba-berufetv": {
+  "svlfg-unterweisung": {
    "status": "aktuell"
   },
   "ba-ausbildungsgeld": {
@@ -266,7 +266,7 @@ window.PRUEFSTAND = {
   "pflanze-bw": {
    "status": "aktuell"
   },
-  "ba-asa": {
+  "ba-reha": {
    "status": "aktuell"
   },
   "hswt-landschaftsbau": {
@@ -274,31 +274,28 @@ window.PRUEFSTAND = {
    "art": "link",
    "hinweis": "HTTP 401 — Server lässt keine automatische Prüfung zu"
   },
-  "lw-bw-rechtsgrundlagen": {
-   "status": "aktuell"
-  },
   "bildungsserver-agrar": {
    "status": "aktuell"
   },
-  "lra-ka-infodienst": {
-   "status": "aktuell"
-  },
-  "bibb-ausbildung-gestalten": {
-   "status": "aktuell"
-  },
-  "svlfg-unterweisung": {
-   "status": "aktuell"
-  },
-  "rp-meisterpruefung-gartenbau": {
+  "lw-bw-rechtsgrundlagen": {
    "status": "aktuell"
   },
   "kmk-rahmenlehrplan": {
    "status": "aktuell"
   },
-  "ba-bab": {
+  "rp-meisterpruefung-gartenbau": {
    "status": "aktuell"
   },
-  "lra-ka-faq": {
+  "bibb-ausbildung-gestalten": {
+   "status": "aktuell"
+  },
+  "lra-ka-infodienst": {
+   "status": "aktuell"
+  },
+  "ba-asa": {
+   "status": "aktuell"
+  },
+  "svlfg-betriebsanweisungen": {
    "status": "aktuell"
   },
   "vwv-berichtsheft": {
@@ -314,13 +311,8 @@ window.PRUEFSTAND = {
   "ka-buergerdienst-ap": {
    "status": "aktuell"
   },
-  "ba-planetberuf": {
+  "lra-ka-faq": {
    "status": "aktuell"
-  },
-  "vwv-voaplandw": {
-   "status": "weitergeleitet",
-   "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000034591&query=JURISLINK%3AVVBW-MLR-20191122-04-SF"
   },
   "vwv-zustaendigkeiten-rp": {
    "status": "aktuell"
@@ -329,6 +321,20 @@ window.PRUEFSTAND = {
    "status": "alt",
    "art": "intern",
    "hinweis": "Stand 08.08.1977 — keine Online-Fassung zum Vergleich; beim Herausgeber (MLR Baden-Württemberg) nach einer neueren Fassung fragen"
+  },
+  "ba-planetberuf": {
+   "status": "aktuell"
+  },
+  "ha-156": {
+   "status": "aktuell"
+  },
+  "vwv-voaplandw": {
+   "status": "weitergeleitet",
+   "art": "link",
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-04-SF"
+  },
+  "svlfg-checklisten": {
+   "status": "aktuell"
   },
   "pruefungsschreiben-winter-2027": {
    "status": "weitergeleitet",
@@ -360,19 +366,13 @@ window.PRUEFSTAND = {
    "art": "link",
    "hinweis": "vorübergehend weitergeleitet nach https://lobw.kultus-bw.de/koos/Benutzer/Anmeldung?ReturnUrl=%2Fkoos%2Fhome%2Fuebersicht"
   },
-  "ha-156": {
-   "status": "aktuell"
-  },
-  "svlfg-betriebsanweisungen": {
-   "status": "aktuell"
-  },
   "ha-174": {
    "status": "aktuell"
   },
   "vwv-zwischenpruefung-lw": {
    "status": "weitergeleitet",
    "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000034593&query=JURISLINK%3AVVBW-MLR-20191122-05-SF"
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-05-SF"
   },
   "gaertnausbv-anlage3a": {
    "status": "aktuell"
@@ -380,10 +380,12 @@ window.PRUEFSTAND = {
   "ausbildung-farm": {
    "status": "aktuell"
   },
-  "ha-129": {
-   "status": "aktuell"
+  "vwv-ausbildungsstaetten-lw": {
+   "status": "weitergeleitet",
+   "art": "link",
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-03-SF"
   },
-  "ihk-fehlzeiten": {
+  "ha-129": {
    "status": "aktuell"
   },
   "gesetz-bzrg": {
@@ -392,10 +394,8 @@ window.PRUEFSTAND = {
   "gesetz-milog": {
    "status": "aktuell"
   },
-  "vwv-ausbildungsstaetten-lw": {
-   "status": "weitergeleitet",
-   "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000031680&query=JURISLINK%3AVVBW-MLR-20191122-03-SF"
+  "ihk-fehlzeiten": {
+   "status": "aktuell"
   },
   "eq-vertrag-gaertner": {
    "status": "aktuell"
@@ -418,8 +418,10 @@ window.PRUEFSTAND = {
   "praktikantenvertrag-berufsorientierung": {
    "status": "aktuell"
   },
-  "ha-120": {
-   "status": "aktuell"
+  "vwv-gutachterausschuss-lw": {
+   "status": "weitergeleitet",
+   "art": "link",
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-02-SF"
   },
   "ba-weisung-eq": {
    "status": "aktuell"
@@ -427,15 +429,10 @@ window.PRUEFSTAND = {
   "gesetz-eqfao": {
    "status": "aktuell"
   },
-  "ha-096": {
+  "ha-120": {
    "status": "aktuell"
   },
-  "vwv-gutachterausschuss-lw": {
-   "status": "weitergeleitet",
-   "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000031679&query=JURISLINK%3AVVBW-MLR-20191122-02-SF"
-  },
-  "ha-136": {
+  "ha-096": {
    "status": "aktuell"
   },
   "vwv-bbig-zuvo": {
@@ -443,14 +440,18 @@ window.PRUEFSTAND = {
    "art": "link",
    "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=jlr-NNLBW00007C37&query=JURISLINK%3A%22BBiGZustV+BW%22"
   },
-  "ha-154": {
+  "ha-136": {
    "status": "aktuell"
   },
-  "betriebe-datenbank": {
+  "ha-154": {
    "status": "aktuell"
   },
   "ha-162": {
    "status": "aktuell"
+  },
+  "betriebe-datenbank": {
+   "status": "aktuell",
+   "uebernommen": "2026-11-30"
   },
   "merkblatt-anerkennung-ausbildungsstaette": {
    "status": "alt",
@@ -790,7 +791,7 @@ window.PRUEFSTAND = {
    "id": "miav",
    "was": "Mindestausbildungsvergütung — Tabelle bis Ausbildungsbeginn 2026",
    "status": "laeuft-ab",
-   "hinweis": "läuft in 31 Tagen ab (31.12.2026)",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Wert für Ausbildungsbeginn 2027 eintragen — er wird bis 1. November im Bundesgesetzblatt bekannt gemacht (§ 17 Abs. 2 BBiG); die Staffel +18/+35/+40 % mitrechnen.",
    "wo": [
@@ -803,7 +804,7 @@ window.PRUEFSTAND = {
    "id": "infoblatt-azubis",
    "was": "Infoblatt für Auszubildende 2026",
    "status": "laeuft-ab",
-   "hinweis": "läuft in 31 Tagen ab (31.12.2026)",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Infoblatt des Folgejahres von der Landwirtschaftsverwaltung holen und Quelle `infoblatt-azubi` (Datei, Titel, Stand) umstellen.",
    "wo": [
@@ -815,7 +816,7 @@ window.PRUEFSTAND = {
    "id": "goae-jarbsch",
    "was": "Hinweis: neue Gebührenordnung für Ärzte „frühestens 2027“ (Jugendarbeitsschutzuntersuchung)",
    "status": "laeuft-ab",
-   "hinweis": "läuft in 31 Tagen ab (31.12.2026)",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Prüfen, ob die neue GOÄ in Kraft ist, und den Abschnitt entsprechend umstellen.",
    "wo": [
@@ -849,6 +850,7 @@ window.PRUEFSTAND = {
   }
  ],
  "unerreichbar": {
-  "www.gesetze-im-internet.de": 74
+  "www.gesetze-im-internet.de": 74,
+  "lel.lgl-bw.de": 1
  }
 };
