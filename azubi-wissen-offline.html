@@ -801,6 +801,8 @@ main > .nachschlag-karte, .chat__verlauf > .blase {
 .fach-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--bw-space-2); margin: var(--bw-space-2) 0; }
 .fach-karte { border: 1px solid var(--bw-grau-200); background: var(--bw-weiss); padding: var(--bw-space-2) var(--bw-space-3); display: grid; gap: 0.4rem; align-content: start; }
 .fach-karte h3 { margin: 0; font-size: var(--bw-fs-body); }
+/* Zwischentitel, wenn eine Nachschlagekarte mehrere Tabellen hat (S53). */
+.karten-tabelle-titel { margin: var(--bw-space-3) 0 var(--bw-space-1); font-size: var(--bw-fs-body); }
 .fach-karte p { margin: 0; font-size: var(--bw-fs-klein); color: var(--bw-text-leise); }
 .fach-karte .chip { justify-self: start; }
 
@@ -2784,24 +2786,27 @@ window.WISSEN = {
     id: "urlaub",
     thema: "arbeitszeit",
     titel: "Urlaub in der Ausbildung",
-    kurz: "Volljährige Azubis haben mindestens 24 Werktage Urlaub, Jugendliche je nach Alter 25 bis 30 Werktage. Tarifverträge geben oft mehr. Der Urlaub soll möglichst in die Berufsschulferien gelegt werden.",
-    stichworte: ["Urlaub", "Ferien", "Urlaubstage", "Urlaubsanspruch", "frei nehmen", "Resturlaub", "Werktage", "Arbeitstage", "Urlaubsantrag"],
+    kurz: "Volljährige Azubis haben mindestens 24 Werktage Urlaub, Jugendliche je nach Alter 25 bis 30 Werktage. Im Gartenbau gilt je nach Fachrichtung mehr: Tarif GaLaBau 30 Arbeitstage für alle, Tarif Erwerbsgartenbau ab 18 Jahren 24 Arbeitstage. Der Urlaub soll möglichst in die Berufsschulferien gelegt werden.",
+    stichworte: ["Urlaub", "Ferien", "Urlaubstage", "Urlaubsanspruch", "frei nehmen", "Resturlaub", "Werktage", "Arbeitstage", "Urlaubsantrag", "Tarif", "GaLaBau", "Erwerbsgartenbau", "Fachrichtung", "Teilurlaub", "anteilig", "Eintrittsjahr"],
     recht: [
       { n: "§ 19 JArbSchG", t: "Urlaub für Jugendliche" },
       { n: "§ 3 BUrlG", t: "Mindesturlaub" },
+      { n: "§§ 4–5 BUrlG", t: "Wartezeit und Teilurlaub" },
       { n: "§ 7 BUrlG", t: "Zeitpunkt, Übertragung, Abgeltung" },
       { n: "§ 9 BUrlG", t: "Erkrankung während des Urlaubs" }
     ],
     fakten: [
       "**Jugendliche** (Alter zu Jahresbeginn): unter 16 → **30 Werktage**, unter 17 → **27**, unter 18 → **25 Werktage**.",
-      "**Volljährige:** mindestens **24 Werktage** (= 4 Wochen; Werktage = Mo–Sa). Tarifverträge im Gartenbau sehen oft mehr und Arbeitstage-Regelungen vor.",
+      "**Volljährige:** mindestens **24 Werktage** (= 4 Wochen; Werktage = Mo–Sa) = 20 Arbeitstage in der 5-Tage-Woche.",
+      "**Gärtner/in — die Fachrichtung entscheidet über den Tarif:** Garten- und Landschaftsbau → **Tarif GaLaBau: 30 Arbeitstage für alle**, unabhängig vom Alter. Alle anderen Fachrichtungen → **Tarif Erwerbsgartenbau BW: ab 18 Jahren 24 Arbeitstage**, Jugendliche nach JArbSchG (25 · 23 · 21).",
       "Urlaub soll **in den Berufsschulferien** genommen werden (§ 19 Abs. 3 JArbSchG); außerhalb der Ferien besteht Anspruch auf einen Urlaubstag je Berufsschultag während des Urlaubs.",
       "**Volle Vergütung** während des Urlaubs; ärztlich nachgewiesene Krankheitstage werden **nicht angerechnet**.",
       "Während des Urlaubs ist **Erwerbsarbeit unzulässig** — Urlaub dient der Erholung.",
-      "Im **Eintritts- und Austrittsjahr** entsteht der Anspruch anteilig (Wartezeit 6 Monate für den vollen Anspruch)."
+      "**Mehr als 6 Monate im Kalenderjahr** (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni) → **voller Jahresurlaub**, auch im Eintritts- und Austrittsjahr. Sonst gibt es **ein Zwölftel je vollem Monat** (§ 5 BUrlG; Tarife ebenso)."
     ],
     abschnitte: [
       { t: "Werktage vs. Arbeitstage", d: 2, text: "Gesetzlich wird in **Werktagen** (Montag–Samstag) gerechnet: 24 Werktage entsprechen 4 Wochen. Arbeitet der Betrieb in der 5-Tage-Woche, entsprechen dem **20 Arbeitstage**. Für Jugendliche entsprechen 30/27/25 Werktage also 25/22,5/21 Arbeitstagen (Bruchteile werden praktisch aufgerundet). Viele Tarifverträge rechnen direkt in Arbeitstagen — entscheidend ist, dass die Mindestdauer nicht unterschritten wird." },
+      { t: "Urlaub nach Tarif — die Fachrichtung entscheidet", d: 2, text: "Für Gärtner/innen gibt es in Baden-Württemberg zwei Tarifbereiche — wie bei der Vergütung:\n\n- **Garten- und Landschaftsbau → Tarif GaLaBau:** **30 Arbeitstage** im Jahr für alle Azubis, gleich welchen Alters. Wer im Kalenderjahr mehr als 6 Monate im Betrieb ist, bekommt den vollen Urlaub.\n- **Baumschule, Friedhofsgärtnerei, Gemüsebau, Obstbau, Staudengärtnerei, Zierpflanzenbau → Tarif Erwerbsgartenbau BW** (Manteltarifvertrag vom 22.07.1996): ab 18 Jahren **24 Arbeitstage** (28 Werktage in der 6-Tage-Woche); für Jugendliche gilt das höhere JArbSchG mit 25 · 23 · 21 Arbeitstagen.\n\n**Eintritts- und Austrittsjahr:** Liegen mehr als 6 Monate der Ausbildung im Kalenderjahr — Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni —, steht der **volle Jahresurlaub** zu. Sonst gibt es ein Zwölftel je vollem Monat, ab einem halben Tag aufgerundet: bei Beginn am 1. August (5 volle Monate) also 13 Arbeitstage im GaLaBau, 10 im Erwerbsgartenbau ab 18. Endet die Ausbildung nach dem 30. Juni — etwa mit der bestandenen Prüfung im Juli —, steht auch im letzten Jahr der volle Urlaub zu; endet sie vorher, gibt es anteilig.\n\n**Besonderheiten GaLaBau:** Im Eintrittsjahr zählt der Urlaub nur, soweit nicht schon ein früherer Arbeitgeber für dieses Jahr Urlaub gewährt hat. Endet die Ausbildung durch **eigenes Verschulden, fristlose Kündigung oder vorzeitige Lösung**, gilt bei Ende nach dem 30. Juni nur der gesetzliche Mindesturlaub (20 Arbeitstage), davor der anteilige Wert.\n\nDer Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist — durch Tarifbindung oder einen Verweis im Vertrag. Sonst gilt der gesetzliche Mindesturlaub. Alle Werte stehen in der Nachschlagekarte „Urlaub nach Tarif“ und in den Urlaubstabellen der Regierungspräsidien; der Urlaubsrechner rechnet sie je Fachrichtung aus." },
       { t: "Urlaub beantragen und festlegen", d: 3, text: "Urlaub wird vom Betrieb **auf Antrag festgelegt**; die Wünsche der Azubis sind zu berücksichtigen, dringende betriebliche Belange (Saisonspitzen!) können entgegenstehen. Betriebsferien sind zulässig. Der Urlaub ist im laufenden Kalenderjahr zu nehmen; Übertragung ins Folgejahr nur bei dringenden Gründen — dann bis **31. März**. Eine **Abgeltung in Geld** ist nur zulässig, wenn Urlaub wegen Beendigung nicht mehr genommen werden kann (§ 7 Abs. 4 BUrlG)." },
       { t: "Urlaubsentgelt ist nicht Urlaubsgeld", d: 3, text: "Zwei Begriffe, die oft verwechselt werden:\n\n- **Urlaubsentgelt** = die normale [[fortzahlung|Fortzahlung der Vergütung]] während des Urlaubs. Sie steht jeder/jedem Azubi kraft Gesetzes zu.\n- **Urlaubsgeld** = eine **zusätzliche** Zahlung zum Urlaub. Sie gibt es nur, wenn Tarifvertrag, Betriebsvereinbarung oder Ausbildungsvertrag sie vorsehen — ein gesetzlicher Anspruch besteht nicht.\n\nWer wissen will, ob Urlaubsgeld zusteht: in den [[ausbildungsvertrag|Vertrag]] und den anwendbaren Tarifvertrag schauen; die Ausbildungsberatung hilft beim Einordnen." },
       { t: "Typische Konflikte", d: 3, text: "- **„Urlaub nur im Winter“:** Saisonbetriebe dürfen lenken, aber nicht den gesamten Anspruch faktisch entwerten; die Ferienbindung für Berufsschüler bleibt zu beachten.\n- **Urlaubssperre in der Blockschulzeit:** [[berufsschulpflicht|Blockunterricht]] ist keine Urlaubszeit — Urlaub während der Schule ist unzulässig.\n- **Krank im Urlaub:** Attest ab dem ersten Tag sichern, Tage werden gutgeschrieben (§ 9 BUrlG) — Meldewege im Artikel [[krankmeldung|Krankmeldung]].\n- **Verfall:** Der Betrieb muss auf drohenden Verfall **hinweisen** — ohne Hinweis verfällt Urlaub nach der Rechtsprechung nicht ohne Weiteres." }
@@ -2809,10 +2814,12 @@ window.WISSEN = {
     rollen: {
       azubi: "Plane Urlaub in die Schulferien und stelle Anträge früh — gerade vor der Saison. Wirst du im Urlaub krank, geh zum Arzt: Mit Attest bekommst du die Tage zurück. Resturlaub nicht verfallen lassen, rechtzeitig ansprechen.",
       betrieb: "Legen Sie eine transparente Urlaubsplanung auf (Saison, Betriebsferien, Schulferien) und weisen Sie schriftlich auf Resturlaub hin. Urlaub in der Berufsschulzeit dürfen Sie nicht anordnen.",
-      beratung: "Bei Urlaubsstreit zuerst rechnen: Alter am 1.1., Werk- vs. Arbeitstage, Tarif. Häufige Mängel: pauschale Winter-Urlaubssperren-Regelungen, Urlaubsanordnung während Blockunterricht, fehlende anteilige Gewährung im Austrittsjahr."
+      beratung: "Bei Urlaubsstreit und bei der Vertragsprüfung zuerst rechnen: Alter am 1.1., Fachrichtung (GaLaBau 30 Arbeitstage, Erwerbsgartenbau ab 18 24), Werk- vs. Arbeitstage, Monate im Eintrittsjahr. Häufige Mängel: gesetzlicher statt tariflicher Urlaub im Vertrag, pauschale Winter-Urlaubssperren, Urlaubsanordnung während Blockunterricht, falsche anteilige Berechnung im Eintritts- oder Austrittsjahr."
     },
     faq: [
-      { f: "Wie viele Urlaubstage habe ich als Azubi?", a: "Unter 18 (Alter am 1. Januar): 30 Werktage (unter 16), 27 (unter 17) bzw. 25 (unter 18). Ab 18: mindestens 24 Werktage = 4 Wochen. In der 5-Tage-Woche entsprechen 24 Werktage 20 Arbeitstagen. Tarifverträge geben häufig mehr." },
+      { f: "Wie viele Urlaubstage habe ich als Azubi?", a: "Gesetzlich: unter 18 (Alter am 1. Januar) 30 Werktage (unter 16), 27 (unter 17) bzw. 25 (unter 18); ab 18 mindestens 24 Werktage = 20 Arbeitstage in der 5-Tage-Woche. Im Gartenbau gilt der Tarif der Fachrichtung: Garten- und Landschaftsbau 30 Arbeitstage für alle, die anderen Fachrichtungen (Tarif Erwerbsgartenbau) ab 18 Jahren 24 Arbeitstage." },
+      { f: "Wie viel Urlaub habe ich im Garten- und Landschaftsbau?", a: "Nach dem Tarif GaLaBau 30 Arbeitstage im Jahr — für alle Azubis, unabhängig vom Alter. Bist du im Kalenderjahr mehr als 6 Monate im Betrieb (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni), gibt es den vollen Urlaub; sonst anteilig 2,5 Tage je vollem Monat, aufgerundet (z. B. Beginn 1. August: 13 Tage)." },
+      { f: "Bekomme ich im ersten Ausbildungsjahr schon vollen Urlaub?", a: "Nur, wenn die Ausbildung vor dem 1. Juli beginnt. Beginnt sie später — meist am 1. August oder 1. September —, gibt es im ersten Kalenderjahr ein Zwölftel des Jahresurlaubs je vollem Monat: bei Beginn am 1. September (4 Monate) also 10 Arbeitstage im GaLaBau, 8 im Erwerbsgartenbau ab 18. Ab dem nächsten Kalenderjahr gilt der volle Urlaub." },
       { f: "Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?", a: "Nein — während des Berufsschulunterrichts (auch Blockwochen) ist Urlaub unzulässig; der Urlaub soll in die Schulferien gelegt werden (§ 19 Abs. 3 JArbSchG)." },
       { f: "Was passiert mit meinem Urlaub, wenn ich im Urlaub krank werde?", a: "Mit ärztlichem Attest nachgewiesene Krankheitstage zählen nicht als Urlaub (§ 9 BUrlG) — sie werden wieder gutgeschrieben. Wichtig: sofort zum Arzt und den Betrieb informieren." }
     ],
@@ -3834,18 +3841,18 @@ window.QUELLEN = {
     stichworte: ["Vergütung", "Tabelle", "Gehalt", "Sätze", "Tarif"],
     artikel: ["mindestverguetung", "fw-geld"] },
   { id: "urlaub-erwerbsgartenbau", titel: "Urlaubstabelle Erwerbsgartenbau",
-    typ: "merkblatt", herausgeber: "Regierungspräsidien BW", stand: "aktuell",
+    typ: "merkblatt", herausgeber: "Regierungspräsidien BW", stand: "02/2024",
     datei: "formulare/urlaubstabelle-erwerbsgartenbau.pdf",
     url: "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/landwirtschaft/gaertner/unterlagen-ausbildende/", pdf: "https://rp.baden-wuerttemberg.de/fileadmin/RP-Internet/Themenportal/Schule_und_Bildung/Berufliche_Ausbildung/Landwirtschaftliche_Berufe/Gaertner_Gaertnerin/_DocumentLibraries/unterlagen_ausbildende/urlaubstabelle_erwerbsgartenbau.pdf",
-    beschreibung: "Urlaubsansprüche im Erwerbsgartenbau nach Alter und Tarif.",
-    stichworte: ["Urlaub", "Urlaubstabelle", "Urlaubstage"],
+    beschreibung: "Urlaub nach Manteltarifvertrag Erwerbsgartenbau BW (22.07.1996) und JArbSchG/BUrlG, in Arbeitstagen nach Alter am 1. Januar und vollen Monaten — gilt für alle Fachrichtungen außer Garten- und Landschaftsbau. Ab 18: 24 Arbeitstage; voller Jahresurlaub bei Beginn vor dem 1. Juli bzw. Ende in der zweiten Jahreshälfte.",
+    stichworte: ["Urlaub", "Urlaubstabelle", "Urlaubstage", "Tarif", "Erwerbsgartenbau", "Teilurlaub"],
     artikel: ["urlaub"] },
   { id: "urlaub-galabau", titel: "Urlaubstabelle Garten- und Landschaftsbau",
-    typ: "merkblatt", herausgeber: "Regierungspräsidien BW", stand: "aktuell",
+    typ: "merkblatt", herausgeber: "Regierungspräsidien BW", stand: "09/2009",
     datei: "formulare/urlaubstabelle-galabau.pdf",
     url: "https://rp.baden-wuerttemberg.de/themen/bildung/ausbildung/landwirtschaft/gaertner/unterlagen-ausbildende/", pdf: "https://rp.baden-wuerttemberg.de/fileadmin/RP-Internet/Themenportal/Schule_und_Bildung/Berufliche_Ausbildung/Landwirtschaftliche_Berufe/Gaertner_Gaertnerin/_DocumentLibraries/unterlagen_ausbildende/urlaubstabelle_galabau.pdf",
-    beschreibung: "Urlaubsansprüche im GaLaBau nach Alter und Tarif.",
-    stichworte: ["Urlaub", "Urlaubstabelle", "GaLaBau"],
+    beschreibung: "Urlaub nach Tarif GaLaBau in Arbeitstagen nach vollen Monaten: 30 Arbeitstage für alle Altersstufen; voller Urlaub bei Beginn vor dem 1. Juli bzw. Ausscheiden in der zweiten Jahreshälfte; Sonderregel bei Ausscheiden durch eigenes Verschulden.",
+    stichworte: ["Urlaub", "Urlaubstabelle", "GaLaBau", "Tarif", "30 Tage", "Teilurlaub"],
     artikel: ["urlaub"] },
 
   /* ---------- Anerkennung als Ausbildungsbetrieb & Ausbilder/in ------
@@ -4996,8 +5003,33 @@ window.VORLAGEN = {
             ["18 und älter", "24 Werktage", "20 Arbeitstage", "§ 3 BUrlG"]
           ]
         },
-        fussnote: "Gilt für alle grünen Berufe. Tarifverträge der jeweiligen Sparte geben häufig mehr und rechnen direkt in Arbeitstagen. Urlaub möglichst in die Berufsschulferien legen; für Berufsschultage im Urlaub gibt es Ersatz.",
+        fussnote: "Gesetzlicher Mindesturlaub für alle grünen Berufe. Tarifverträge geben häufig mehr und rechnen direkt in Arbeitstagen — für Gärtner/innen je Fachrichtung in der Karte „Urlaub nach Tarif“. Urlaub möglichst in die Berufsschulferien legen; für Berufsschultage im Urlaub gibt es Ersatz.",
         recht: "§ 19 JArbSchG · § 3 BUrlG", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
+
+      { id: "urlaub-tarif", titel: "Urlaub nach Tarif — Gärtner/in je Fachrichtung",
+        kurz: "Welcher Tarif gilt, entscheidet die Fachrichtung: **Garten- und Landschaftsbau** → Tarif GaLaBau, alle anderen Fachrichtungen → Tarif Erwerbsgartenbau Baden-Württemberg. Angaben in Arbeitstagen (5-Tage-Woche), Alter am 1. Januar.",
+        stichworte: ["urlaub", "tarif", "tarifvertrag", "galabau", "garten- und landschaftsbau", "erwerbsgartenbau", "baumschule", "friedhofsgaertnerei", "gemuesebau", "obstbau", "staudengaertnerei", "zierpflanzenbau", "teilurlaub", "anteilig", "eintrittsjahr", "austrittsjahr", "30 tage", "urlaubstabelle"],
+        tabellen: [
+          { spalten: ["Alter am 1. Januar", "Gesetz (ohne Tarif)", "Tarif Erwerbsgartenbau", "Tarif GaLaBau"],
+            zeilen: [
+              ["unter 16", "25", "25", "**30**"],
+              ["16", "23", "23", "**30**"],
+              ["17", "21", "21", "**30**"],
+              ["18 und älter", "20", "24", "**30**"]
+            ] },
+          { titel: "Eintritts- und Austrittsjahr: höchstens 6 volle Monate im Kalenderjahr",
+            spalten: ["Volle Monate im Kalenderjahr", "Erwerbsgartenbau: unter 16 · 16 · 17 · ab 18", "GaLaBau (alle)", "Gesetz ab 18"],
+            zeilen: [
+              ["1", "2 · 2 · 2 · 2", "3", "2"],
+              ["2", "4 · 4 · 4 · 4", "5", "3"],
+              ["3", "6 · 6 · 5 · 6", "8", "5"],
+              ["4", "8 · 8 · 7 · 8", "10", "7"],
+              ["5", "10 · 10 · 9 · 10", "13", "8"],
+              ["6", "13 · 11 · 11 · 12", "15", "10"]
+            ] }
+        ],
+        fussnote: "**Mehr als 6 Monate im Kalenderjahr** (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni) → **voller Jahresurlaub**, auch im Eintritts- und Austrittsjahr. Sonst ein Zwölftel je vollem Monat, ab einem halben Tag aufgerundet (§ 5 BUrlG). **GaLaBau:** 30 Arbeitstage für alle Altersstufen; im Eintrittsjahr nur, soweit nicht schon ein früherer Arbeitgeber Urlaub gewährt hat; endet die Ausbildung durch eigenes Verschulden, fristlose Kündigung oder vorzeitige Lösung nach dem 30. Juni, gilt nur der gesetzliche Mindesturlaub. **Erwerbsgartenbau** in der 6-Tage-Woche: 30 · 27 · 25 · 28 Werktage. Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag); sonst das Gesetz. Quelle: Urlaubstabellen der Regierungspräsidien.",
+        recht: "§ 19 JArbSchG · §§ 3–5 BUrlG · Tarifverträge Erwerbsgartenbau BW und GaLaBau", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
 
       { id: "fristen", titel: "Probezeit, Kündigung & wichtige Fristen",
         kurz: "Die wichtigsten Fristen im Ausbildungsverhältnis auf einen Blick.",
@@ -5037,10 +5069,10 @@ window.VORLAGEN = {
         recht: "§§ 8–16 JArbSchG · §§ 3–5 ArbZG · § 15 BBiG", artikel: ["arbeitszeit-jugendliche", "arbeitszeit-erwachsene", "ueberstunden"], quellen: [] },
 
       /* ---- Interaktive Rechner (R4) — Logik in app.js ---- */
-      { id: "rechner-urlaub", rechner: "urlaub", titel: "Urlaubsrechner — Anspruch nach Alter",
-        kurz: "Geburtsdatum eingeben, Anspruch ablesen: Werktage nach JArbSchG/BUrlG und Arbeitstage bei 5-Tage-Woche. Es zählt das Alter am 1. Januar des Urlaubsjahres.",
-        stichworte: ["urlaubsrechner", "rechner", "urlaub berechnen", "urlaubstage", "alter"],
-        recht: "§ 19 JArbSchG · § 3 BUrlG", artikel: ["urlaub"], quellen: [] },
+      { id: "rechner-urlaub", rechner: "urlaub", titel: "Urlaubsrechner — nach Alter, Fachrichtung und Tarif",
+        kurz: "Geburtsdatum und Fachrichtung wählen, Anspruch ablesen — nach Gesetz, Tarif Erwerbsgartenbau oder Tarif GaLaBau, in Arbeitstagen (5-Tage-Woche). Mit Ausbildungsbeginn bzw. -ende rechnet er den anteiligen Urlaub im Eintritts- und Austrittsjahr. Es zählt das Alter am 1. Januar des Urlaubsjahres.",
+        stichworte: ["urlaubsrechner", "rechner", "urlaub berechnen", "urlaubstage", "alter", "tarif", "galabau", "erwerbsgartenbau", "fachrichtung", "teilurlaub", "anteilig"],
+        recht: "§ 19 JArbSchG · §§ 3–5 BUrlG · Tarif", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
       { id: "rechner-verguetung", rechner: "verguetung", titel: "Vergütungsrechner — Mindestvergütung",
         kurz: "Beginnjahr und Ausbildungsjahr wählen — die gesetzliche Mindestvergütung erscheint sofort. Tarifverträge liegen meist darüber.",
         stichworte: ["vergütungsrechner", "rechner", "verguetung berechnen", "mindestverguetung", "gehalt"],
@@ -5193,7 +5225,7 @@ window.VORLAGEN = {
             { t: "Ausbildungsdauer, Anrechnung oder Verkürzung plausibel und belegt" },
             { t: "Probezeit zwischen 1 und 4 Monaten (§ 20 BBiG)" },
             { t: "Vergütung mindestens Mindestvergütung bzw. Tarif (80-%-Regel beachten)", h: "Werte: Schnellnachschlag → Mindestausbildungsvergütung." },
-            { t: "Urlaub mindestens gesetzlich nach Alter (JArbSchG/BUrlG)", h: "Werte: Schnellnachschlag → Urlaubsanspruch nach Alter." },
+            { t: "Urlaub nach Gesetz bzw. Tarif der Fachrichtung eingetragen", h: "GaLaBau 30 Arbeitstage für alle; Erwerbsgartenbau ab 18 Jahren 24, Jugendliche nach JArbSchG; im Eintrittsjahr anteilig, wenn die Ausbildung am 1. Juli oder später beginnt. Werte: Nachschlag → Urlaub nach Tarif bzw. Urlaubsrechner." },
             { t: "Arbeitszeitregelung zulässig (JArbSchG bzw. ArbZG)" }
           ] },
           { t: "Abschluss", punkte: [
@@ -5345,7 +5377,7 @@ window.VORLAGEN = {
   "use strict";
 
   window.GLOSSAR = {
-    stand: "21.10.2026",
+    stand: "09.12.2026",
     begriffe: [
       { id: "aevo", b: "AEVO (Ausbilder-Eignungsverordnung)",
         k: "Regelt die berufs- und arbeitspädagogische Eignung der Ausbilder/innen („Ausbilderschein“). Im Gartenbau ist sie in der Meisterprüfung enthalten; andere Qualifikationen weisen sie gesondert nach.",
@@ -5462,6 +5494,9 @@ window.VORLAGEN = {
       { id: "werktag", b: "Werktag vs. Arbeitstag",
         k: "Das Urlaubsrecht rechnet in Werktagen (Montag–Samstag): 24 Werktage = 4 Wochen = 20 Arbeitstage in der 5-Tage-Woche. Tarifverträge rechnen oft direkt in Arbeitstagen.",
         stichworte: ["urlaub"], artikel: ["urlaub"] },
+      { id: "teilurlaub", b: "Teilurlaub (anteiliger Urlaub)",
+        k: "Liegen höchstens sechs volle Monate der Ausbildung im Kalenderjahr — Beginn am 1. Juli oder später bzw. Ende bis zum 30. Juni —, gibt es ein Zwölftel des Jahresurlaubs je vollem Monat; Bruchteile ab einem halben Tag werden aufgerundet (§ 5 BUrlG). Bei mehr als sechs Monaten steht der volle Jahresurlaub zu. Die Tarife im Gartenbau rechnen ebenso.",
+        stichworte: ["urlaub", "anteilig", "eintrittsjahr", "austrittsjahr", "zwolftel"], artikel: ["urlaub"] },
       { id: "zustaendige-stelle", b: "Zuständige Stelle",
         k: "Für die grünen Berufe in Südbaden: das Regierungspräsidium Freiburg — führt das Verzeichnis, überwacht und berät, organisiert Prüfungen und erlässt Regelungen (§§ 71 ff. BBiG).",
         stichworte: ["rp", "kammer"], artikel: ["zustaendige-stelle"] },
@@ -8835,107 +8870,108 @@ window.NACHBARN = {
   stand: "Oktober 2026", schwelle: 0.9, max: 6, proArt: 2,
   eintraege: {
   "artikel:abschlusspruefung": ["paragraf:bbig-43","paragraf:bbig-45","artikel:fehlzeiten-zulassung","artikel:nichtbestehen","quelle:anmeldebogen-extern","vorlage:externenpruefung"],
-  "artikel:ap-noten": ["artikel:fw-inhalte-pruefung","quelle:besondere-richtlinien-pruefung"],
+  "artikel:ap-noten": ["artikel:fw-inhalte-pruefung","faq:abschlusspruefung#5","quelle:besondere-richtlinien-pruefung"],
   "artikel:arbeitszeit-erwachsene": ["artikel:arbeitszeit-jugendliche","paragraf:arbzg-11","paragraf:arbzg-9","artikel:ueberstunden","quelle:gesetz-arbzg"],
-  "artikel:arbeitszeit-jugendliche": ["paragraf:jarbschg-8","artikel:arbeitszeit-erwachsene","paragraf:jarbschg-21a","faq:ueberstunden#1","quelle:gesetz-jarbschg"],
+  "artikel:arbeitszeit-jugendliche": ["paragraf:jarbschg-8","artikel:arbeitszeit-erwachsene","paragraf:jarbschg-21a","faq:ueberstunden#1","quelle:gesetz-jarbschg","quelle:urlaub-erwerbsgartenbau"],
   "artikel:aufhebung": ["artikel:kuendigung"],
-  "artikel:ausbilder": ["artikel:ausbildereignung-ausnahme","quelle:rp-anerkennung","paragraf:aevo-6","artikel:fw-betrieb","paragraf:bbig-28","quelle:gesetz-lwhwpruefanerkv"],
-  "artikel:ausbildereignung-ausnahme": ["quelle:gesetz-lwhwpruefanerkv","artikel:ausbilder","paragraf:bbig-30","vorlage:ausbildereignung-ohne-meister","artikel:fw-grundlagen","quelle:antrag-ausbilder-gartenbau"],
+  "artikel:ausbilder": ["artikel:ausbildereignung-ausnahme","quelle:rp-anerkennung","artikel:fw-betrieb","paragraf:bbig-28","paragraf:aevo-6","quelle:gesetz-lwhwpruefanerkv"],
+  "artikel:ausbildereignung-ausnahme": ["quelle:gesetz-lwhwpruefanerkv","artikel:ausbilder","paragraf:bbig-30","vorlage:ausbildereignung-ohne-meister","quelle:antrag-ausbilder-gartenbau","artikel:fw-grundlagen"],
   "artikel:ausbildungsberatung": ["paragraf:bbig-76","paragraf:bbig-70"],
   "artikel:ausbildungspflicht": ["faq:lernpflicht#0","paragraf:bbig-13","paragraf:bbig-14","artikel:ausbildungsvertrag"],
-  "artikel:ausbildungsvertrag": ["paragraf:bbig-11","paragraf:bbig-10","artikel:kuendigung","artikel:zeugnis"],
-  "artikel:berichtsheft": ["quelle:ha-156","artikel:abschlusspruefung","vorlage:berichtsheft-erinnerung","quelle:eq-ausbildungsnachweis"],
+  "artikel:ausbildungsvertrag": ["paragraf:bbig-11","paragraf:bbig-10","artikel:kuendigung","faq:ende-uebernahme#2"],
+  "artikel:berichtsheft": ["quelle:ha-156","artikel:abschlusspruefung","vorlage:berichtsheft-erinnerung","paragraf:bbig-45","quelle:eq-ausbildungsnachweis"],
   "artikel:berufsschulpflicht": ["paragraf:bbig-15","artikel:freistellung"],
   "artikel:einstiegsqualifizierung": ["quelle:eq-vertrag-gaertner","quelle:eq-betriebliches-zeugnis","artikel:foerderung","liste:einstiegsqualifizierung","artikel:abschlusspruefung"],
   "artikel:eintragung": ["artikel:zustaendige-stelle","paragraf:bbig-36","paragraf:bbig-35","artikel:ausbilder"],
   "artikel:ende-uebernahme": ["faq:abschlusspruefung#6","paragraf:bbig-21"],
   "artikel:fehlzeiten-zulassung": ["paragraf:bbig-45","paragraf:bbig-43","artikel:abschlusspruefung","liste:fehlzeiten","artikel:fortzahlung","quelle:ihk-fehlzeiten"],
-  "artikel:foerderung": ["artikel:einstiegsqualifizierung","artikel:fw-grundlagen","paragraf:bbig-65","paragraf:bbig-66"],
+  "artikel:foerderung": ["artikel:einstiegsqualifizierung","artikel:fw-inhalte-pruefung","paragraf:bbig-65","paragraf:bbig-66"],
   "artikel:fortzahlung": ["paragraf:bbig-19","faq:krankmeldung#1","artikel:freistellung","paragraf:entgfg-3"],
   "artikel:freistellung": ["paragraf:bbig-15","paragraf:jarbschg-9","artikel:fortzahlung","faq:jugendliche#4"],
   "artikel:fw-betrieb": ["artikel:fw-grundlagen","artikel:fw-weg","quelle:ha-154","quelle:gesetz-gartausbsteignv"],
   "artikel:fw-geld": ["artikel:mindestverguetung","artikel:fw-modelle","paragraf:bbig-18","paragraf:bbig-17"],
-  "artikel:fw-grundlagen": ["faq:foerderung#1","artikel:fw-inhalte-pruefung","quelle:gesetz-gbfwvo","quelle:plan-fachwerker-staudengaertnerei","vorlage:interesse-fachwerker"],
+  "artikel:fw-grundlagen": ["faq:foerderung#1","artikel:fw-inhalte-pruefung","quelle:gesetz-gbfwvo","quelle:plan-fachwerker-baumschule","vorlage:interesse-fachwerker"],
   "artikel:fw-inhalte-pruefung": ["artikel:fw-grundlagen","faq:abschlusspruefung#5","quelle:besondere-richtlinien-pruefung"],
   "artikel:fw-modelle": ["artikel:fw-geld","artikel:foerderung"],
   "artikel:fw-weg": ["artikel:fw-betrieb","liste:erstberatung-fachwerker"],
-  "artikel:jugendliche": ["paragraf:jarbschg-32","paragraf:jarbschg-33","quelle:lab-jau-empfehlung"],
+  "artikel:jugendliche": ["paragraf:jarbschg-33","paragraf:jarbschg-32","quelle:lab-jau-empfehlung"],
   "artikel:konflikte": ["faq:kuendigung#2"],
   "artikel:krankmeldung": ["artikel:fortzahlung","artikel:fehlzeiten-zulassung","paragraf:entgfg-3"],
-  "artikel:kuendigung": ["paragraf:bbig-22","artikel:probezeit","artikel:ausbildungsvertrag","paragraf:bbig-11"],
+  "artikel:kuendigung": ["paragraf:bbig-22","artikel:probezeit","artikel:aufhebung","paragraf:bbig-11"],
   "artikel:lernpflicht": ["paragraf:bbig-13","artikel:ausbildungspflicht"],
-  "artikel:mindestverguetung": ["paragraf:bbig-17","paragraf:bbig-18","artikel:fw-geld","artikel:ausbilder","karte:verguetung"],
-  "artikel:nichtbestehen": ["faq:ap-noten#3","paragraf:bbig-21","faq:fehlzeiten-zulassung#6","paragraf:bbig-37","vorlage:vertragsverlaengerung-pruefung"],
+  "artikel:mindestverguetung": ["paragraf:bbig-17","paragraf:bbig-18","artikel:fw-geld","artikel:urlaub"],
+  "artikel:nichtbestehen": ["faq:ap-noten#3","paragraf:bbig-21","artikel:abschlusspruefung","vorlage:vertragsverlaengerung-pruefung","paragraf:bbig-37"],
   "artikel:probezeit": ["paragraf:bbig-20","paragraf:bbig-22","artikel:kuendigung"],
   "artikel:teilzeit-verkuerzung": ["paragraf:bbig-8","paragraf:bbig-7a","quelle:ha-129","quelle:bav-aenderung","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
-  "artikel:ueberstunden": ["paragraf:jarbschg-8","artikel:arbeitszeit-jugendliche","paragraf:jarbschg-14","artikel:arbeitszeit-erwachsene"],
-  "artikel:urlaub": ["paragraf:jarbschg-19","paragraf:burlg-3","artikel:ueberstunden","artikel:arbeitszeit-erwachsene"],
-  "artikel:verbundstudium-landschaftsbau": ["quelle:hswt-landschaftsbau","artikel:fw-inhalte-pruefung"],
-  "artikel:zeugnis": ["paragraf:bbig-16","artikel:ausbildungsvertrag","paragraf:bbig-13"],
-  "artikel:zustaendige-stelle": ["artikel:eintragung","quelle:rp-gaertner-portal","quelle:vwv-bbig-zuvo","faq:teilzeit-verkuerzung#2","paragraf:bbig-71"],
+  "artikel:ueberstunden": ["artikel:arbeitszeit-jugendliche","paragraf:jarbschg-8","artikel:arbeitszeit-erwachsene","paragraf:jarbschg-14"],
+  "artikel:urlaub": ["quelle:urlaub-erwerbsgartenbau","quelle:urlaub-galabau","paragraf:jarbschg-19","karte:urlaub-tarif","artikel:arbeitszeit-jugendliche","artikel:mindestverguetung"],
+  "artikel:verbundstudium-landschaftsbau": ["quelle:hswt-landschaftsbau","artikel:fw-inhalte-pruefung","artikel:fw-grundlagen"],
+  "artikel:zeugnis": ["paragraf:bbig-16","paragraf:bbig-13","faq:ausbildungsvertrag#0"],
+  "artikel:zustaendige-stelle": ["artikel:eintragung","quelle:rp-gaertner-portal","quelle:vwv-bbig-zuvo","paragraf:bbig-71","artikel:fw-grundlagen"],
   "artikel:zwischenpruefung": ["faq:ap-noten#2","paragraf:bbig-48","faq:abschlusspruefung#0"],
-  "karte:arbeitszeit": ["karte:urlaub","paragraf:jarbschg-8"],
   "karte:fristen": ["karte:rechner-fristen","karte:urlaub"],
   "karte:rechner-fristen": ["karte:fristen","karte:rechner-teilzeit"],
   "karte:rechner-teilzeit": ["karte:rechner-fristen","karte:rechner-urlaub"],
-  "karte:rechner-urlaub": ["karte:urlaub","karte:rechner-fristen"],
-  "karte:rechner-verguetung": ["karte:verguetung","karte:rechner-urlaub"],
-  "karte:urlaub": ["karte:rechner-urlaub","paragraf:burlg-1","quelle:urlaub-erwerbsgartenbau","paragraf:burlg-4","karte:fristen"],
-  "karte:verguetung": ["karte:rechner-verguetung","artikel:mindestverguetung"],
-  "liste:ap-anmeldung": ["liste:fehlzeiten","liste:eintragung","faq:abschlusspruefung#0"],
-  "liste:betriebsbesuch": ["liste:ap-anmeldung","liste:eintragung","vorlage:betriebsbesuch-ankuendigung","faq:ausbildungsberatung#1"],
-  "liste:einstiegsqualifizierung": ["quelle:eq-betriebliches-zeugnis","artikel:einstiegsqualifizierung","liste:betriebsbesuch","quelle:eq-vertrag-gaertner","liste:ap-anmeldung"],
+  "karte:rechner-urlaub": ["karte:urlaub-tarif","karte:urlaub"],
+  "karte:rechner-verguetung": ["karte:verguetung"],
+  "karte:urlaub": ["karte:rechner-urlaub","paragraf:burlg-1","paragraf:burlg-4","karte:fristen"],
+  "karte:urlaub-tarif": ["quelle:urlaub-galabau","artikel:urlaub","quelle:urlaub-erwerbsgartenbau","karte:rechner-urlaub"],
+  "karte:verguetung": ["karte:rechner-verguetung"],
+  "liste:ap-anmeldung": ["liste:fehlzeiten","liste:eintragung","faq:abschlusspruefung#0","vorlage:ap-anmeldung"],
+  "liste:betriebsbesuch": ["liste:ap-anmeldung","liste:eintragung","vorlage:betriebsbesuch-ankuendigung"],
+  "liste:einstiegsqualifizierung": ["artikel:einstiegsqualifizierung","quelle:eq-vertrag-gaertner","liste:betriebsbesuch","quelle:eq-betriebliches-zeugnis","liste:ap-anmeldung"],
   "liste:eintragung": ["liste:ap-anmeldung","liste:betriebsbesuch","quelle:bav","quelle:bav-hinweise"],
   "liste:erstberatung-fachwerker": ["liste:betriebsbesuch","artikel:fw-weg"],
-  "liste:fehlzeiten": ["liste:ap-anmeldung","artikel:fehlzeiten-zulassung","faq:abschlusspruefung#0","vorlage:stellungnahme-ausbildungsstand","liste:eintragung"],
-  "paragraf:aevo-1": ["quelle:gesetz-aevo","paragraf:aevo-6","paragraf:aevo-3","artikel:ausbilder"],
+  "liste:fehlzeiten": ["liste:ap-anmeldung","artikel:fehlzeiten-zulassung","faq:abschlusspruefung#0","vorlage:stellungnahme-ausbildungsstand"],
+  "paragraf:aevo-1": ["quelle:gesetz-aevo","paragraf:aevo-3","paragraf:aevo-6","artikel:ausbilder"],
   "paragraf:aevo-2": ["quelle:gesetz-aevo","paragraf:aevo-3","paragraf:aevo-1"],
   "paragraf:aevo-3": ["paragraf:aevo-2","paragraf:aevo-1"],
   "paragraf:aevo-4": ["paragraf:aevo-6","paragraf:aevo-3","quelle:gesetz-lwhwpruefanerkv"],
   "paragraf:aevo-5": ["paragraf:aevo-8"],
-  "paragraf:aevo-6": ["paragraf:aevo-7","paragraf:aevo-4","artikel:ausbilder","quelle:gesetz-lwhwpruefanerkv","artikel:ausbildereignung-ausnahme","quelle:gesetz-aevo"],
-  "paragraf:aevo-7": ["paragraf:aevo-6","paragraf:aevo-1","artikel:ausbilder"],
-  "paragraf:aevo-8": ["paragraf:aevo-5"],
+  "paragraf:aevo-6": ["paragraf:aevo-7","paragraf:aevo-4","artikel:ausbilder","artikel:ausbildereignung-ausnahme","quelle:gesetz-lwhwpruefanerkv"],
+  "paragraf:aevo-7": ["paragraf:aevo-6","paragraf:aevo-1"],
+  "paragraf:aevo-8": ["paragraf:aevo-9","paragraf:aevo-5"],
+  "paragraf:aevo-9": ["paragraf:aevo-8"],
   "paragraf:arbschg-1": ["paragraf:arbzg-18","paragraf:arbschg-3","quelle:gesetz-arbschg"],
-  "paragraf:arbschg-10": ["paragraf:arbschg-9","paragraf:arbschg-3"],
+  "paragraf:arbschg-10": ["paragraf:arbschg-3","paragraf:arbschg-9"],
   "paragraf:arbschg-11": ["paragraf:arbschg-16","paragraf:arbschg-3","quelle:gesetz-arbschg"],
   "paragraf:arbschg-12": ["paragraf:arbschg-15","paragraf:jarbschg-29","quelle:gesetz-arbschg"],
   "paragraf:arbschg-13": ["paragraf:arbschg-7","paragraf:arbschg-3"],
-  "paragraf:arbschg-14": ["paragraf:arbschg-7","paragraf:arbschg-16"],
+  "paragraf:arbschg-14": ["paragraf:arbschg-7","paragraf:arbschg-15"],
   "paragraf:arbschg-15": ["paragraf:arbschg-12","paragraf:arbschg-16","quelle:gesetz-arbschg"],
-  "paragraf:arbschg-16": ["paragraf:arbschg-11","paragraf:arbschg-15"],
-  "paragraf:arbschg-17": ["paragraf:arbschg-3","paragraf:arbschg-15"],
+  "paragraf:arbschg-16": ["paragraf:arbschg-15","paragraf:arbschg-3"],
+  "paragraf:arbschg-17": ["paragraf:arbschg-15","paragraf:arbschg-3"],
   "paragraf:arbschg-18": ["paragraf:arbschg-20","paragraf:arbschg-9"],
   "paragraf:arbschg-19": ["paragraf:arbzg-24","paragraf:arbschg-18"],
-  "paragraf:arbschg-2": ["paragraf:arbschg-4","paragraf:arbschg-3","quelle:gesetz-arbschg"],
+  "paragraf:arbschg-2": ["paragraf:arbschg-3","paragraf:arbschg-4","quelle:gesetz-arbschg"],
   "paragraf:arbschg-20": ["paragraf:arbschg-18","paragraf:arbschg-19"],
   "paragraf:arbschg-20a": ["paragraf:arbschg-20b","paragraf:arbschg-2"],
   "paragraf:arbschg-20b": ["paragraf:arbschg-20a"],
   "paragraf:arbschg-21": ["paragraf:arbschg-23","paragraf:arbschg-22"],
   "paragraf:arbschg-22": ["paragraf:arbschg-23","paragraf:arbzg-17"],
   "paragraf:arbschg-23": ["paragraf:arbschg-22","paragraf:arbschg-21"],
-  "paragraf:arbschg-24": ["paragraf:arbschg-23","paragraf:arbschg-18"],
+  "paragraf:arbschg-24": ["paragraf:arbzg-24","paragraf:arbschg-18"],
   "paragraf:arbschg-24a": ["paragraf:arbschg-20","paragraf:arbschg-23"],
   "paragraf:arbschg-25": ["paragraf:arbzg-22","paragraf:bbig-101"],
   "paragraf:arbschg-26": ["paragraf:arbzg-23","paragraf:arbschg-25"],
   "paragraf:arbschg-3": ["paragraf:arbschg-4","paragraf:arbschg-9","quelle:gesetz-arbschg"],
   "paragraf:arbschg-4": ["paragraf:arbschg-3","paragraf:arbschg-5","quelle:gesetz-arbschg"],
-  "paragraf:arbschg-5": ["paragraf:arbschg-6","paragraf:jarbschg-28a"],
-  "paragraf:arbschg-6": ["paragraf:arbschg-5","paragraf:arbschg-16"],
+  "paragraf:arbschg-5": ["paragraf:arbschg-6","paragraf:arbschg-4"],
+  "paragraf:arbschg-6": ["paragraf:arbschg-5","paragraf:arbschg-3"],
   "paragraf:arbschg-7": ["paragraf:arbschg-14","paragraf:arbschg-8"],
-  "paragraf:arbschg-8": ["paragraf:arbschg-3","paragraf:arbschg-16"],
-  "paragraf:arbschg-9": ["paragraf:arbschg-3","paragraf:arbschg-18"],
+  "paragraf:arbschg-8": ["paragraf:arbschg-3","paragraf:arbschg-7"],
+  "paragraf:arbschg-9": ["paragraf:arbschg-3","paragraf:arbschg-4"],
   "paragraf:arbzg-1": ["paragraf:arbschg-1","paragraf:tzbfg-1"],
   "paragraf:arbzg-10": ["paragraf:arbzg-11","paragraf:arbzg-13","artikel:arbeitszeit-erwachsene"],
   "paragraf:arbzg-11": ["paragraf:arbzg-12","paragraf:arbzg-9","artikel:arbeitszeit-erwachsene"],
   "paragraf:arbzg-12": ["paragraf:arbzg-11","paragraf:arbzg-9","artikel:arbeitszeit-erwachsene"],
-  "paragraf:arbzg-13": ["paragraf:arbzg-11","paragraf:arbzg-10"],
+  "paragraf:arbzg-13": ["paragraf:arbzg-11","paragraf:arbzg-12"],
   "paragraf:arbzg-14": ["paragraf:arbzg-15","paragraf:arbzg-7","artikel:ueberstunden"],
   "paragraf:arbzg-15": ["paragraf:arbzg-17","paragraf:arbzg-7"],
   "paragraf:arbzg-16": ["paragraf:arbzg-17","paragraf:jarbschg-47"],
   "paragraf:arbzg-17": ["paragraf:arbzg-16","paragraf:arbzg-15"],
   "paragraf:arbzg-18": ["paragraf:arbschg-1","paragraf:arbzg-21"],
-  "paragraf:arbzg-19": ["paragraf:tzbfg-22","paragraf:arbschg-14"],
+  "paragraf:arbzg-19": ["paragraf:tzbfg-22"],
   "paragraf:arbzg-2": ["paragraf:arbzg-4","paragraf:jarbschg-4","artikel:arbeitszeit-erwachsene","artikel:arbeitszeit-jugendliche"],
   "paragraf:arbzg-20": ["paragraf:arbzg-21","paragraf:kschg-23"],
   "paragraf:arbzg-21": ["paragraf:arbzg-21a","paragraf:arbzg-8"],
@@ -8946,112 +8982,112 @@ window.NACHBARN = {
   "paragraf:arbzg-25": ["paragraf:tzbfg-22"],
   "paragraf:arbzg-3": ["paragraf:arbzg-4","paragraf:arbzg-5","artikel:arbeitszeit-erwachsene"],
   "paragraf:arbzg-4": ["paragraf:arbzg-5","paragraf:arbzg-3","artikel:arbeitszeit-erwachsene","faq:arbeitszeit-jugendliche#1"],
-  "paragraf:arbzg-5": ["paragraf:arbzg-4","paragraf:arbzg-7","artikel:arbeitszeit-erwachsene","artikel:arbeitszeit-jugendliche"],
+  "paragraf:arbzg-5": ["paragraf:arbzg-4","paragraf:arbzg-3","artikel:arbeitszeit-erwachsene","artikel:arbeitszeit-jugendliche"],
   "paragraf:arbzg-6": ["paragraf:arbzg-7","paragraf:arbzg-8"],
   "paragraf:arbzg-7": ["paragraf:arbzg-5","paragraf:arbzg-12","artikel:arbeitszeit-erwachsene"],
-  "paragraf:arbzg-8": ["paragraf:arbzg-7","paragraf:arbzg-2"],
+  "paragraf:arbzg-8": ["paragraf:arbzg-2","paragraf:arbzg-7","artikel:arbeitszeit-jugendliche"],
   "paragraf:arbzg-9": ["paragraf:arbzg-11","paragraf:arbzg-12","artikel:arbeitszeit-erwachsene"],
-  "paragraf:bbig-1": ["paragraf:bbig-30","paragraf:bbig-69","quelle:gesetz-bbig"],
+  "paragraf:bbig-1": ["paragraf:bbig-69","paragraf:bbig-30"],
   "paragraf:bbig-10": ["paragraf:bbig-11","paragraf:bbig-13","artikel:ausbildungsvertrag"],
   "paragraf:bbig-100": ["paragraf:bbig-89","paragraf:bbig-98"],
-  "paragraf:bbig-101": ["paragraf:bbig-11","paragraf:jarbschg-59"],
+  "paragraf:bbig-101": ["paragraf:jarbschg-59","paragraf:bbig-11","artikel:ausbildungsvertrag"],
   "paragraf:bbig-102": ["paragraf:bbig-57","paragraf:bbig-50"],
   "paragraf:bbig-103": ["paragraf:bbig-106","paragraf:bbig-5"],
   "paragraf:bbig-104": ["paragraf:bbig-81","paragraf:bbig-74","quelle:vwv-bbig-zuvo"],
   "paragraf:bbig-105": ["paragraf:bbig-103","paragraf:bbig-5"],
   "paragraf:bbig-106": ["paragraf:bbig-103","paragraf:bbig-56","artikel:abschlusspruefung"],
   "paragraf:bbig-11": ["paragraf:bbig-10","artikel:ausbildungsvertrag","paragraf:bbig-13","artikel:kuendigung"],
-  "paragraf:bbig-12": ["paragraf:bbig-25","paragraf:bbig-26","faq:ausbildungsvertrag#2","faq:ausbildungsmittel#2"],
+  "paragraf:bbig-12": ["paragraf:bbig-26","paragraf:bbig-25","faq:ausbildungsvertrag#2","faq:ausbildungsmittel#2"],
   "paragraf:bbig-13": ["paragraf:bbig-14","paragraf:bbig-10","artikel:lernpflicht","artikel:ausbildungspflicht"],
   "paragraf:bbig-14": ["paragraf:bbig-13","paragraf:bbig-28","artikel:ausbildungspflicht","artikel:ausbildungsvertrag"],
   "paragraf:bbig-15": ["artikel:freistellung","paragraf:jarbschg-9","paragraf:bbig-19","artikel:fehlzeiten-zulassung"],
   "paragraf:bbig-16": ["artikel:zeugnis","paragraf:bbig-13","paragraf:bbig-14"],
   "paragraf:bbig-17": ["paragraf:bbig-18","artikel:mindestverguetung","paragraf:bbig-19","artikel:fw-geld"],
-  "paragraf:bbig-18": ["paragraf:bbig-17","paragraf:bbig-19","artikel:mindestverguetung","faq:fortzahlung#0"],
+  "paragraf:bbig-18": ["paragraf:bbig-17","paragraf:bbig-19","artikel:mindestverguetung","artikel:fw-geld"],
   "paragraf:bbig-19": ["paragraf:bbig-18","artikel:fortzahlung","paragraf:bbig-15","faq:krankmeldung#1"],
-  "paragraf:bbig-2": ["paragraf:bbig-79","paragraf:bbig-9"],
-  "paragraf:bbig-20": ["faq:probezeit#0","paragraf:bbig-21","paragraf:bbig-22","faq:abschlusspruefung#0"],
-  "paragraf:bbig-21": ["faq:abschlusspruefung#6","paragraf:bbig-20","paragraf:bbig-22","artikel:nichtbestehen"],
+  "paragraf:bbig-2": ["paragraf:bbig-9","paragraf:bbig-79"],
+  "paragraf:bbig-20": ["faq:probezeit#0","paragraf:bbig-22","paragraf:bbig-21","faq:abschlusspruefung#0"],
+  "paragraf:bbig-21": ["faq:abschlusspruefung#6","paragraf:bbig-22","paragraf:bbig-20","artikel:nichtbestehen"],
   "paragraf:bbig-22": ["artikel:kuendigung","paragraf:bbig-23","paragraf:bbig-21","artikel:probezeit"],
-  "paragraf:bbig-23": ["paragraf:bbig-26","paragraf:bbig-22","artikel:kuendigung","faq:abschlusspruefung#6"],
+  "paragraf:bbig-23": ["paragraf:bbig-22","paragraf:bbig-26","artikel:kuendigung","faq:abschlusspruefung#6"],
   "paragraf:bbig-24": ["paragraf:bbig-26","paragraf:bbig-25","faq:abschlusspruefung#6","faq:ende-uebernahme#2"],
   "paragraf:bbig-25": ["paragraf:bbig-12","paragraf:bbig-24","quelle:gesetz-bbig"],
   "paragraf:bbig-26": ["paragraf:bbig-12","paragraf:bbig-23","faq:abschlusspruefung#6","faq:ausbildungsvertrag#2"],
   "paragraf:bbig-27": ["paragraf:bbig-28","paragraf:bbig-33","quelle:gesetz-gartausbsteignv","quelle:vwv-ausbildungsstaetten-lw","artikel:ausbilder","faq:einstiegsqualifizierung#0"],
   "paragraf:bbig-28": ["paragraf:bbig-27","paragraf:bbig-14","artikel:ausbilder"],
-  "paragraf:bbig-29": ["paragraf:bbig-28","paragraf:bbig-31a","artikel:ausbilder"],
+  "paragraf:bbig-29": ["paragraf:bbig-28","paragraf:bbig-27","artikel:ausbilder"],
   "paragraf:bbig-3": ["paragraf:bbig-71","paragraf:bbig-53"],
-  "paragraf:bbig-30": ["paragraf:bbig-31","paragraf:bbig-31a","artikel:ausbildereignung-ausnahme","artikel:ausbilder","quelle:gesetz-lwhwpruefanerkv"],
+  "paragraf:bbig-30": ["paragraf:bbig-31a","paragraf:bbig-31","artikel:ausbildereignung-ausnahme","artikel:ausbilder"],
   "paragraf:bbig-31": ["paragraf:bbig-31a","paragraf:bbig-30","faq:einstiegsqualifizierung#0"],
   "paragraf:bbig-31a": ["paragraf:bbig-31","paragraf:bbig-30","faq:einstiegsqualifizierung#0"],
-  "paragraf:bbig-32": ["paragraf:bbig-33","paragraf:bbig-27","artikel:ausbilder","faq:ausbildungsberatung#1","quelle:vwv-ausbildungsstaetten-lw"],
-  "paragraf:bbig-33": ["paragraf:bbig-32","paragraf:bbig-27","faq:ausbildungsberatung#0","artikel:ausbilder"],
+  "paragraf:bbig-32": ["paragraf:bbig-33","paragraf:bbig-27","faq:ausbildungsberatung#1","quelle:vwv-ausbildungsstaetten-lw","artikel:ausbilder"],
+  "paragraf:bbig-33": ["paragraf:bbig-27","paragraf:bbig-32","faq:ausbildungsberatung#0"],
   "paragraf:bbig-34": ["paragraf:bbig-36","paragraf:bbig-35","artikel:eintragung"],
   "paragraf:bbig-35": ["paragraf:bbig-34","paragraf:bbig-36","artikel:eintragung","artikel:jugendliche"],
   "paragraf:bbig-36": ["paragraf:bbig-34","paragraf:bbig-35","artikel:eintragung","faq:ausbildungsvertrag#3"],
-  "paragraf:bbig-37": ["paragraf:bbig-5","paragraf:bbig-30","artikel:nichtbestehen"],
+  "paragraf:bbig-37": ["paragraf:bbig-5","paragraf:bbig-43","artikel:nichtbestehen"],
   "paragraf:bbig-38": ["paragraf:bbig-30","paragraf:bbig-5","faq:ende-uebernahme#1","faq:abschlusspruefung#0"],
-  "paragraf:bbig-39": ["paragraf:bbig-42","paragraf:bbig-40"],
+  "paragraf:bbig-39": ["paragraf:bbig-42","paragraf:bbig-56"],
   "paragraf:bbig-4": ["paragraf:bbig-6","paragraf:bbig-53e","artikel:ausbilder"],
   "paragraf:bbig-40": ["paragraf:bbig-77","paragraf:bbig-42"],
-  "paragraf:bbig-41": ["paragraf:bbig-40","paragraf:bbig-78"],
+  "paragraf:bbig-41": ["paragraf:bbig-78","paragraf:bbig-40"],
   "paragraf:bbig-42": ["paragraf:bbig-39","paragraf:bbig-40"],
   "paragraf:bbig-42a": ["paragraf:bbig-42","paragraf:bbig-62"],
   "paragraf:bbig-43": ["paragraf:bbig-45","paragraf:bbig-44","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
   "paragraf:bbig-44": ["paragraf:bbig-43","paragraf:bbig-45","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
   "paragraf:bbig-45": ["paragraf:bbig-43","paragraf:bbig-44","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
-  "paragraf:bbig-46": ["paragraf:bbig-44","faq:fehlzeiten-zulassung#5","paragraf:bbig-45","faq:abschlusspruefung#0","quelle:ha-096"],
+  "paragraf:bbig-46": ["paragraf:bbig-44","paragraf:bbig-45","faq:fehlzeiten-zulassung#5","faq:abschlusspruefung#0","quelle:ha-096"],
   "paragraf:bbig-47": ["paragraf:bbig-59","paragraf:bbig-54"],
-  "paragraf:bbig-48": ["paragraf:bbig-43","paragraf:bbig-62","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung","quelle:ha-120"],
-  "paragraf:bbig-49": ["paragraf:bbig-50a","paragraf:bbig-56"],
+  "paragraf:bbig-48": ["paragraf:bbig-43","paragraf:bbig-62","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
+  "paragraf:bbig-49": ["paragraf:bbig-50a","paragraf:bbig-56","artikel:abschlusspruefung"],
   "paragraf:bbig-5": ["paragraf:bbig-30","paragraf:bbig-53d","artikel:abschlusspruefung","artikel:fehlzeiten-zulassung"],
   "paragraf:bbig-50": ["paragraf:bbig-57","paragraf:bbig-63"],
   "paragraf:bbig-50a": ["paragraf:bbig-57","paragraf:bbig-55"],
   "paragraf:bbig-50b": ["paragraf:bbig-50d","paragraf:bbig-50c","artikel:fehlzeiten-zulassung"],
-  "paragraf:bbig-50c": ["paragraf:bbig-50b","paragraf:bbig-50e"],
+  "paragraf:bbig-50c": ["paragraf:bbig-50b","paragraf:bbig-50d"],
   "paragraf:bbig-50d": ["paragraf:bbig-50b","paragraf:bbig-50e"],
   "paragraf:bbig-50e": ["paragraf:bbig-50b","paragraf:bbig-50d"],
   "paragraf:bbig-51": ["paragraf:bbig-52","paragraf:bbig-95"],
-  "paragraf:bbig-52": ["paragraf:bbig-72","paragraf:bbig-58"],
+  "paragraf:bbig-52": ["paragraf:bbig-72","paragraf:bbig-51"],
   "paragraf:bbig-53": ["paragraf:bbig-53e","paragraf:bbig-57","quelle:gesetz-lwhwpruefanerkv"],
-  "paragraf:bbig-53a": ["paragraf:bbig-53c","paragraf:bbig-53b"],
+  "paragraf:bbig-53a": ["paragraf:bbig-53d","paragraf:bbig-53c"],
   "paragraf:bbig-53b": ["paragraf:bbig-53c","paragraf:bbig-53d"],
   "paragraf:bbig-53c": ["paragraf:bbig-53d","paragraf:bbig-53b"],
   "paragraf:bbig-53d": ["paragraf:bbig-53c","paragraf:bbig-53b"],
   "paragraf:bbig-53e": ["paragraf:bbig-53","paragraf:bbig-6","quelle:gesetz-lwhwpruefanerkv"],
-  "paragraf:bbig-54": ["paragraf:bbig-53b","paragraf:bbig-53"],
-  "paragraf:bbig-55": ["paragraf:bbig-61","paragraf:bbig-56","quelle:ha-129","quelle:ha-096","faq:abschlusspruefung#0","faq:teilzeit-verkuerzung#0"],
-  "paragraf:bbig-56": ["paragraf:bbig-62","paragraf:bbig-55","artikel:abschlusspruefung"],
+  "paragraf:bbig-54": ["paragraf:bbig-53b","paragraf:bbig-53c"],
+  "paragraf:bbig-55": ["paragraf:bbig-61","paragraf:bbig-56","quelle:ha-096","quelle:ha-129","faq:abschlusspruefung#0"],
+  "paragraf:bbig-56": ["paragraf:bbig-62","paragraf:bbig-55"],
   "paragraf:bbig-57": ["paragraf:bbig-50","paragraf:bbig-63"],
   "paragraf:bbig-58": ["paragraf:bbig-63","paragraf:bbig-6"],
   "paragraf:bbig-59": ["paragraf:bbig-47","paragraf:bbig-54"],
   "paragraf:bbig-6": ["paragraf:bbig-4","paragraf:bbig-53e"],
   "paragraf:bbig-60": ["paragraf:bbig-58","paragraf:bbig-59","faq:teilzeit-verkuerzung#0"],
-  "paragraf:bbig-61": ["paragraf:bbig-55","paragraf:bbig-60","faq:teilzeit-verkuerzung#0","artikel:fehlzeiten-zulassung","quelle:ha-129"],
+  "paragraf:bbig-61": ["paragraf:bbig-55","paragraf:bbig-60","faq:teilzeit-verkuerzung#0","quelle:ha-129","faq:fehlzeiten-zulassung#2"],
   "paragraf:bbig-62": ["paragraf:bbig-56","paragraf:bbig-79","artikel:abschlusspruefung"],
-  "paragraf:bbig-63": ["paragraf:bbig-50","paragraf:bbig-57"],
+  "paragraf:bbig-63": ["paragraf:bbig-57","paragraf:bbig-50","artikel:ausbildereignung-ausnahme"],
   "paragraf:bbig-64": ["paragraf:bbig-67","paragraf:bbig-66"],
   "paragraf:bbig-65": ["paragraf:bbig-66","paragraf:bbig-64","artikel:foerderung"],
-  "paragraf:bbig-66": ["paragraf:bbig-64","paragraf:bbig-65","artikel:foerderung","quelle:ha-136"],
+  "paragraf:bbig-66": ["paragraf:bbig-65","paragraf:bbig-64","artikel:foerderung","quelle:ha-136"],
   "paragraf:bbig-67": ["paragraf:bbig-64","paragraf:bbig-65"],
   "paragraf:bbig-68": ["paragraf:bbig-64","paragraf:bbig-69"],
   "paragraf:bbig-69": ["paragraf:bbig-1","paragraf:bbig-68"],
-  "paragraf:bbig-7": ["paragraf:bbig-7a","paragraf:bbig-8","artikel:fehlzeiten-zulassung","faq:ausbilder#3"],
+  "paragraf:bbig-7": ["paragraf:bbig-7a","paragraf:bbig-8","artikel:fehlzeiten-zulassung"],
   "paragraf:bbig-70": ["paragraf:bbig-76","paragraf:bbig-69","artikel:ausbildungsberatung"],
   "paragraf:bbig-71": ["paragraf:bbig-73","paragraf:bbig-77","quelle:vwv-bbig-zuvo","artikel:zustaendige-stelle"],
   "paragraf:bbig-72": ["paragraf:bbig-73","paragraf:bbig-75","quelle:vwv-bbig-zuvo"],
-  "paragraf:bbig-73": ["paragraf:bbig-75","paragraf:bbig-74"],
+  "paragraf:bbig-73": ["paragraf:bbig-75","paragraf:bbig-81"],
   "paragraf:bbig-74": ["paragraf:bbig-75","paragraf:bbig-73"],
   "paragraf:bbig-75": ["paragraf:bbig-74","paragraf:bbig-73"],
   "paragraf:bbig-75a": ["paragraf:bbig-75b","paragraf:bbig-73"],
   "paragraf:bbig-75b": ["paragraf:bbig-74","paragraf:bbig-75","quelle:vwv-bbig-zuvo"],
-  "paragraf:bbig-76": ["artikel:ausbildungsberatung","paragraf:bbig-77","paragraf:bbig-70"],
+  "paragraf:bbig-76": ["paragraf:bbig-77","artikel:ausbildungsberatung","paragraf:bbig-70"],
   "paragraf:bbig-77": ["paragraf:bbig-82","paragraf:bbig-40"],
-  "paragraf:bbig-78": ["paragraf:bbig-75b","paragraf:bbig-72"],
-  "paragraf:bbig-79": ["paragraf:bbig-80","paragraf:bbig-83"],
+  "paragraf:bbig-78": ["paragraf:bbig-75b","paragraf:bbig-41"],
+  "paragraf:bbig-79": ["paragraf:bbig-83","paragraf:bbig-80"],
   "paragraf:bbig-7a": ["paragraf:bbig-8","artikel:teilzeit-verkuerzung","paragraf:bbig-7","faq:fw-modelle#1","quelle:ha-129","quelle:bav-aenderung"],
   "paragraf:bbig-8": ["paragraf:bbig-7a","artikel:teilzeit-verkuerzung","quelle:ha-129","paragraf:bbig-7","artikel:fehlzeiten-zulassung","quelle:bav-aenderung"],
-  "paragraf:bbig-80": ["paragraf:bbig-79","paragraf:bbig-83"],
+  "paragraf:bbig-80": ["paragraf:bbig-79","paragraf:bbig-98"],
   "paragraf:bbig-81": ["paragraf:bbig-73","paragraf:bbig-75b","quelle:vwv-bbig-zuvo"],
   "paragraf:bbig-82": ["paragraf:bbig-77","paragraf:bbig-83"],
   "paragraf:bbig-83": ["paragraf:bbig-79","paragraf:bbig-82"],
@@ -9060,35 +9096,36 @@ window.NACHBARN = {
   "paragraf:bbig-86": ["paragraf:bbig-90","paragraf:bbig-4"],
   "paragraf:bbig-87": ["paragraf:bbig-90","paragraf:bbig-85"],
   "paragraf:bbig-88": ["paragraf:bbig-34","paragraf:bbig-11"],
-  "paragraf:bbig-89": ["paragraf:bbig-100","paragraf:bbig-98","quelle:gesetz-bbig"],
-  "paragraf:bbig-9": ["paragraf:bbig-60","paragraf:bbig-4","quelle:gesetz-bbig"],
-  "paragraf:bbig-90": ["paragraf:bbig-87","paragraf:bbig-94"],
-  "paragraf:bbig-91": ["paragraf:bbig-98","paragraf:bbig-92"],
-  "paragraf:bbig-92": ["paragraf:bbig-98","paragraf:bbig-90"],
+  "paragraf:bbig-89": ["paragraf:bbig-100","paragraf:bbig-98"],
+  "paragraf:bbig-9": ["paragraf:bbig-6","paragraf:bbig-4","quelle:gesetz-bbig","quelle:ha-136"],
+  "paragraf:bbig-90": ["paragraf:bbig-87","paragraf:bbig-92"],
+  "paragraf:bbig-91": ["paragraf:bbig-98","paragraf:bbig-93"],
+  "paragraf:bbig-92": ["paragraf:bbig-90","paragraf:bbig-93"],
   "paragraf:bbig-93": ["paragraf:bbig-99","paragraf:bbig-92"],
   "paragraf:bbig-94": ["paragraf:bbig-90","paragraf:bbig-92"],
   "paragraf:bbig-95": ["paragraf:bbig-94","paragraf:bbig-92"],
   "paragraf:bbig-96": ["paragraf:bbig-98","paragraf:bbig-97"],
-  "paragraf:bbig-97": ["paragraf:bbig-92","paragraf:bbig-96"],
-  "paragraf:bbig-98": ["paragraf:bbig-91","paragraf:bbig-92"],
+  "paragraf:bbig-97": ["paragraf:bbig-96","paragraf:bbig-92"],
+  "paragraf:bbig-98": ["paragraf:bbig-91","paragraf:bbig-96"],
   "paragraf:bbig-99": ["paragraf:bbig-93","paragraf:bbig-90"],
   "paragraf:burlg-1": ["paragraf:burlg-4","paragraf:burlg-6","karte:urlaub","quelle:gesetz-burlg"],
-  "paragraf:burlg-10": ["paragraf:burlg-9","paragraf:burlg-15a"],
+  "paragraf:burlg-10": ["paragraf:burlg-15a","paragraf:burlg-9","faq:urlaub#4"],
   "paragraf:burlg-11": ["paragraf:burlg-12","paragraf:burlg-8"],
-  "paragraf:burlg-12": ["paragraf:entgfg-10","paragraf:entgfg-11"],
-  "paragraf:burlg-13": ["paragraf:tzbfg-22","paragraf:burlg-7"],
+  "paragraf:burlg-12": ["paragraf:entgfg-10","paragraf:burlg-11"],
+  "paragraf:burlg-13": ["paragraf:burlg-7","paragraf:tzbfg-22"],
   "paragraf:burlg-14": ["paragraf:kschg-25a","paragraf:burlg-16"],
+  "paragraf:burlg-15": ["paragraf:burlg-15a"],
   "paragraf:burlg-15a": ["paragraf:entgfg-13","paragraf:burlg-10"],
   "paragraf:burlg-16": ["paragraf:burlg-14"],
   "paragraf:burlg-2": ["paragraf:burlg-12"],
-  "paragraf:burlg-3": ["paragraf:burlg-1","paragraf:burlg-4","artikel:urlaub","karte:urlaub"],
-  "paragraf:burlg-4": ["paragraf:burlg-5","paragraf:burlg-1","artikel:urlaub","karte:urlaub"],
-  "paragraf:burlg-5": ["paragraf:burlg-4","paragraf:burlg-1","artikel:urlaub"],
+  "paragraf:burlg-3": ["paragraf:burlg-1","paragraf:burlg-4","quelle:urlaub-erwerbsgartenbau","karte:urlaub","artikel:urlaub"],
+  "paragraf:burlg-4": ["paragraf:burlg-5","paragraf:burlg-1","karte:urlaub","faq:urlaub#2"],
+  "paragraf:burlg-5": ["paragraf:burlg-4","paragraf:burlg-1"],
   "paragraf:burlg-6": ["paragraf:burlg-1","paragraf:burlg-8"],
   "paragraf:burlg-7": ["paragraf:burlg-5","paragraf:burlg-3"],
-  "paragraf:burlg-8": ["paragraf:burlg-6","paragraf:burlg-11"],
-  "paragraf:burlg-9": ["faq:urlaub#2","paragraf:burlg-10","paragraf:burlg-8"],
-  "paragraf:entgfg-1": ["paragraf:entgfg-2","quelle:gesetz-entgfg","paragraf:entgfg-11"],
+  "paragraf:burlg-8": ["paragraf:burlg-6","paragraf:burlg-9"],
+  "paragraf:burlg-9": ["faq:urlaub#4","paragraf:burlg-8","paragraf:burlg-10"],
+  "paragraf:entgfg-1": ["paragraf:entgfg-2","quelle:gesetz-entgfg","paragraf:entgfg-10"],
   "paragraf:entgfg-10": ["paragraf:entgfg-11","paragraf:burlg-12"],
   "paragraf:entgfg-11": ["paragraf:entgfg-10","paragraf:burlg-12"],
   "paragraf:entgfg-12": ["paragraf:bbig-25"],
@@ -9097,126 +9134,126 @@ window.NACHBARN = {
   "paragraf:entgfg-3": ["paragraf:entgfg-8","paragraf:entgfg-5","artikel:fortzahlung","artikel:krankmeldung"],
   "paragraf:entgfg-3a": ["paragraf:entgfg-3"],
   "paragraf:entgfg-4": ["paragraf:entgfg-2","paragraf:entgfg-3"],
-  "paragraf:entgfg-4a": ["paragraf:entgfg-3"],
-  "paragraf:entgfg-5": ["paragraf:entgfg-9","paragraf:entgfg-3"],
+  "paragraf:entgfg-4a": ["paragraf:entgfg-3","paragraf:entgfg-1"],
+  "paragraf:entgfg-5": ["paragraf:entgfg-9","paragraf:entgfg-3","faq:krankmeldung#0"],
   "paragraf:entgfg-6": ["paragraf:entgfg-3","paragraf:entgfg-7"],
   "paragraf:entgfg-7": ["paragraf:entgfg-8","paragraf:entgfg-3"],
   "paragraf:entgfg-8": ["paragraf:entgfg-3","paragraf:entgfg-7"],
   "paragraf:entgfg-9": ["paragraf:entgfg-5","paragraf:jarbschg-46"],
   "paragraf:jarbschg-1": ["paragraf:jarbschg-62","paragraf:jarbschg-5","faq:jugendliche#4","quelle:gesetz-jarbschg"],
-  "paragraf:jarbschg-10": ["paragraf:jarbschg-9","paragraf:jarbschg-21a","faq:freistellung#1","artikel:arbeitszeit-jugendliche"],
-  "paragraf:jarbschg-11": ["paragraf:jarbschg-12","paragraf:jarbschg-13","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","artikel:arbeitszeit-erwachsene"],
+  "paragraf:jarbschg-10": ["paragraf:jarbschg-9","paragraf:jarbschg-21a","faq:freistellung#1","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg"],
+  "paragraf:jarbschg-11": ["paragraf:jarbschg-12","paragraf:jarbschg-4","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","artikel:arbeitszeit-erwachsene"],
   "paragraf:jarbschg-12": ["paragraf:jarbschg-8","paragraf:jarbschg-13","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:ueberstunden#1"],
-  "paragraf:jarbschg-13": ["paragraf:jarbschg-8","paragraf:jarbschg-15","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:ueberstunden#1"],
+  "paragraf:jarbschg-13": ["paragraf:jarbschg-15","paragraf:jarbschg-8","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:ueberstunden#1"],
   "paragraf:jarbschg-14": ["paragraf:jarbschg-8","paragraf:jarbschg-16","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","artikel:ueberstunden"],
   "paragraf:jarbschg-15": ["paragraf:jarbschg-13","paragraf:jarbschg-8","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:ueberstunden#1"],
   "paragraf:jarbschg-16": ["paragraf:jarbschg-17","paragraf:jarbschg-21a","artikel:arbeitszeit-jugendliche","faq:freistellung#1"],
   "paragraf:jarbschg-17": ["paragraf:jarbschg-16","paragraf:jarbschg-21a","artikel:arbeitszeit-jugendliche","faq:arbeitszeit-erwachsene#1"],
-  "paragraf:jarbschg-18": ["paragraf:jarbschg-17","paragraf:jarbschg-16","artikel:arbeitszeit-jugendliche"],
-  "paragraf:jarbschg-19": ["artikel:urlaub","paragraf:jarbschg-9","paragraf:jarbschg-13","artikel:arbeitszeit-jugendliche"],
-  "paragraf:jarbschg-2": ["paragraf:jarbschg-7","faq:jugendliche#4","paragraf:jarbschg-15","quelle:gesetz-jarbschg"],
+  "paragraf:jarbschg-18": ["paragraf:jarbschg-17","paragraf:jarbschg-16","artikel:arbeitszeit-jugendliche","faq:freistellung#1"],
+  "paragraf:jarbschg-19": ["paragraf:jarbschg-9","paragraf:jarbschg-13","artikel:urlaub","quelle:urlaub-erwerbsgartenbau","artikel:arbeitszeit-jugendliche"],
+  "paragraf:jarbschg-2": ["paragraf:jarbschg-7","paragraf:jarbschg-15","faq:jugendliche#4","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-20": ["paragraf:jarbschg-21a","paragraf:jarbschg-8","artikel:arbeitszeit-jugendliche","faq:freistellung#1"],
-  "paragraf:jarbschg-21": ["paragraf:jarbschg-8","paragraf:jarbschg-13","quelle:gesetz-jarbschg","artikel:ueberstunden","faq:jugendliche#4"],
-  "paragraf:jarbschg-21a": ["paragraf:jarbschg-8","paragraf:jarbschg-16","artikel:arbeitszeit-jugendliche","artikel:ueberstunden","quelle:gesetz-jarbschg"],
-  "paragraf:jarbschg-21b": ["paragraf:jarbschg-21a","paragraf:jarbschg-9","quelle:gesetz-jarbschg","artikel:arbeitszeit-jugendliche","faq:jugendliche#4"],
-  "paragraf:jarbschg-22": ["paragraf:jarbschg-26","paragraf:jarbschg-27","faq:arbeitszeit-jugendliche#2","quelle:gesetz-jarbschg"],
+  "paragraf:jarbschg-21": ["paragraf:jarbschg-8","paragraf:jarbschg-13","quelle:gesetz-jarbschg","artikel:ueberstunden","artikel:arbeitszeit-jugendliche"],
+  "paragraf:jarbschg-21a": ["paragraf:jarbschg-16","paragraf:jarbschg-17","artikel:arbeitszeit-jugendliche","artikel:arbeitszeit-erwachsene","quelle:gesetz-jarbschg"],
+  "paragraf:jarbschg-21b": ["paragraf:jarbschg-21a","paragraf:jarbschg-21","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:jugendliche#4"],
+  "paragraf:jarbschg-22": ["paragraf:jarbschg-27","paragraf:jarbschg-26","faq:arbeitszeit-jugendliche#2","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-23": ["paragraf:jarbschg-24","paragraf:jarbschg-22","artikel:arbeitszeit-jugendliche"],
   "paragraf:jarbschg-24": ["paragraf:jarbschg-23","paragraf:jarbschg-12","artikel:arbeitszeit-jugendliche","quelle:gesetz-jarbschg","faq:freistellung#1"],
   "paragraf:jarbschg-25": ["paragraf:jarbschg-27","paragraf:jarbschg-5"],
-  "paragraf:jarbschg-26": ["paragraf:jarbschg-27","paragraf:jarbschg-28","quelle:gesetz-jarbschg"],
-  "paragraf:jarbschg-27": ["paragraf:jarbschg-26","paragraf:jarbschg-25"],
+  "paragraf:jarbschg-26": ["paragraf:jarbschg-27","paragraf:jarbschg-28"],
+  "paragraf:jarbschg-27": ["paragraf:jarbschg-26","paragraf:jarbschg-28"],
   "paragraf:jarbschg-28": ["paragraf:jarbschg-29","paragraf:jarbschg-26"],
   "paragraf:jarbschg-28a": ["paragraf:jarbschg-29","paragraf:jarbschg-3","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-29": ["paragraf:jarbschg-28","paragraf:jarbschg-28a","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-3": ["paragraf:jarbschg-28a","paragraf:jarbschg-48","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-30": ["paragraf:jarbschg-28","paragraf:jarbschg-29"],
-  "paragraf:jarbschg-31": ["paragraf:jarbschg-25","paragraf:jarbschg-22"],
-  "paragraf:jarbschg-32": ["paragraf:jarbschg-33","paragraf:jarbschg-36","artikel:jugendliche"],
+  "paragraf:jarbschg-31": ["paragraf:jarbschg-25","paragraf:jarbschg-28"],
+  "paragraf:jarbschg-32": ["paragraf:jarbschg-36","paragraf:jarbschg-33","artikel:jugendliche","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-33": ["paragraf:jarbschg-36","paragraf:jarbschg-32","artikel:jugendliche"],
   "paragraf:jarbschg-34": ["paragraf:jarbschg-36","paragraf:jarbschg-33","faq:jugendliche#0"],
   "paragraf:jarbschg-35": ["paragraf:jarbschg-37","paragraf:jarbschg-32","faq:jugendliche#0"],
   "paragraf:jarbschg-36": ["paragraf:jarbschg-33","paragraf:jarbschg-32","artikel:jugendliche"],
-  "paragraf:jarbschg-37": ["paragraf:jarbschg-39","paragraf:jarbschg-35","artikel:jugendliche"],
-  "paragraf:jarbschg-38": ["paragraf:jarbschg-45","paragraf:jarbschg-35"],
+  "paragraf:jarbschg-37": ["paragraf:jarbschg-35","paragraf:jarbschg-39","artikel:jugendliche"],
+  "paragraf:jarbschg-38": ["paragraf:jarbschg-45","paragraf:jarbschg-32"],
   "paragraf:jarbschg-39": ["paragraf:jarbschg-37","paragraf:jarbschg-40","artikel:jugendliche"],
-  "paragraf:jarbschg-4": ["paragraf:jarbschg-12","paragraf:jarbschg-11","artikel:arbeitszeit-jugendliche","artikel:arbeitszeit-erwachsene"],
+  "paragraf:jarbschg-4": ["paragraf:jarbschg-12","paragraf:jarbschg-11","artikel:arbeitszeit-jugendliche","quelle:urlaub-erwerbsgartenbau","artikel:arbeitszeit-erwachsene"],
   "paragraf:jarbschg-40": ["paragraf:jarbschg-39","paragraf:jarbschg-42"],
   "paragraf:jarbschg-41": ["paragraf:jarbschg-36","paragraf:jarbschg-40","artikel:jugendliche"],
   "paragraf:jarbschg-42": ["paragraf:jarbschg-40","paragraf:jarbschg-45"],
-  "paragraf:jarbschg-43": ["paragraf:jarbschg-44","paragraf:jarbschg-32","faq:freistellung#1"],
+  "paragraf:jarbschg-43": ["paragraf:jarbschg-44","paragraf:jarbschg-32"],
   "paragraf:jarbschg-44": ["paragraf:jarbschg-43","paragraf:jarbschg-37"],
-  "paragraf:jarbschg-45": ["paragraf:jarbschg-37","paragraf:jarbschg-32","artikel:jugendliche"],
+  "paragraf:jarbschg-45": ["paragraf:jarbschg-32","paragraf:jarbschg-37","artikel:jugendliche"],
   "paragraf:jarbschg-46": ["paragraf:jarbschg-37","paragraf:jarbschg-39","artikel:jugendliche"],
   "paragraf:jarbschg-47": ["paragraf:jarbschg-48","paragraf:jarbschg-50","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-48": ["paragraf:jarbschg-47","paragraf:jarbschg-49","quelle:gesetz-jarbschg","artikel:arbeitszeit-jugendliche"],
   "paragraf:jarbschg-49": ["paragraf:jarbschg-47","paragraf:jarbschg-50"],
   "paragraf:jarbschg-5": ["paragraf:jarbschg-7","paragraf:jarbschg-25","artikel:arbeitszeit-jugendliche"],
   "paragraf:jarbschg-50": ["paragraf:jarbschg-47","paragraf:jarbschg-49"],
-  "paragraf:jarbschg-51": ["paragraf:arbzg-17","paragraf:jarbschg-57"],
+  "paragraf:jarbschg-51": ["paragraf:arbzg-17","paragraf:jarbschg-27"],
   "paragraf:jarbschg-53": ["paragraf:jarbschg-47","paragraf:jarbschg-42"],
-  "paragraf:jarbschg-54": ["paragraf:arbzg-15","paragraf:jarbschg-6"],
+  "paragraf:jarbschg-54": ["paragraf:jarbschg-51","paragraf:arbzg-15"],
   "paragraf:jarbschg-55": ["paragraf:jarbschg-56","paragraf:jarbschg-57"],
   "paragraf:jarbschg-56": ["paragraf:jarbschg-55","paragraf:jarbschg-57","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-57": ["paragraf:jarbschg-56","paragraf:jarbschg-55"],
-  "paragraf:jarbschg-58": ["paragraf:jarbschg-59","paragraf:arbzg-22"],
+  "paragraf:jarbschg-58": ["paragraf:jarbschg-59","paragraf:arbzg-22","artikel:arbeitszeit-jugendliche"],
   "paragraf:jarbschg-59": ["paragraf:jarbschg-58","paragraf:bbig-101"],
-  "paragraf:jarbschg-6": ["paragraf:jarbschg-5","paragraf:jarbschg-27","artikel:arbeitszeit-jugendliche","artikel:jugendliche"],
-  "paragraf:jarbschg-60": ["paragraf:jarbschg-59","paragraf:arbschg-24"],
+  "paragraf:jarbschg-6": ["paragraf:jarbschg-5","paragraf:jarbschg-14","artikel:arbeitszeit-jugendliche","artikel:jugendliche"],
+  "paragraf:jarbschg-60": ["paragraf:arbschg-24","paragraf:jarbschg-59"],
   "paragraf:jarbschg-61": ["paragraf:kschg-24","paragraf:jarbschg-62"],
-  "paragraf:jarbschg-62": ["paragraf:jarbschg-25","paragraf:jarbschg-16"],
-  "paragraf:jarbschg-7": ["paragraf:jarbschg-5","paragraf:jarbschg-2","faq:jugendliche#4","artikel:arbeitszeit-jugendliche"],
+  "paragraf:jarbschg-62": ["paragraf:jarbschg-16","paragraf:jarbschg-25"],
+  "paragraf:jarbschg-7": ["paragraf:jarbschg-5","paragraf:jarbschg-2","artikel:arbeitszeit-jugendliche"],
   "paragraf:jarbschg-72": ["paragraf:jarbschg-26","paragraf:jarbschg-56"],
-  "paragraf:jarbschg-8": ["paragraf:jarbschg-13","paragraf:jarbschg-15","artikel:arbeitszeit-jugendliche","faq:ueberstunden#1","quelle:gesetz-jarbschg","karte:arbeitszeit"],
+  "paragraf:jarbschg-8": ["paragraf:jarbschg-15","paragraf:jarbschg-13","artikel:arbeitszeit-jugendliche","faq:ueberstunden#1","quelle:gesetz-jarbschg"],
   "paragraf:jarbschg-9": ["paragraf:jarbschg-10","paragraf:jarbschg-13","artikel:freistellung","artikel:arbeitszeit-jugendliche"],
-  "paragraf:kschg-1": ["paragraf:kschg-4","paragraf:kschg-8"],
+  "paragraf:kschg-1": ["paragraf:kschg-4","paragraf:kschg-3"],
   "paragraf:kschg-10": ["paragraf:kschg-1a","paragraf:kschg-9"],
   "paragraf:kschg-11": ["paragraf:kschg-12"],
   "paragraf:kschg-12": ["paragraf:kschg-16","paragraf:kschg-9"],
   "paragraf:kschg-13": ["paragraf:kschg-7","paragraf:kschg-9"],
-  "paragraf:kschg-14": ["paragraf:arbzg-18","paragraf:kschg-16"],
+  "paragraf:kschg-14": ["paragraf:kschg-16","paragraf:arbzg-18"],
   "paragraf:kschg-15": ["paragraf:kschg-1","paragraf:kschg-3"],
   "paragraf:kschg-16": ["paragraf:kschg-12","paragraf:kschg-1"],
   "paragraf:kschg-17": ["paragraf:kschg-18","paragraf:kschg-21"],
-  "paragraf:kschg-18": ["paragraf:kschg-17","paragraf:kschg-20"],
+  "paragraf:kschg-18": ["paragraf:kschg-17","paragraf:kschg-19"],
   "paragraf:kschg-19": ["paragraf:kschg-17","paragraf:kschg-18"],
   "paragraf:kschg-1a": ["paragraf:kschg-10","paragraf:kschg-9"],
   "paragraf:kschg-2": ["paragraf:kschg-8","paragraf:kschg-1"],
   "paragraf:kschg-20": ["paragraf:kschg-21","paragraf:kschg-17"],
   "paragraf:kschg-21": ["paragraf:kschg-20","paragraf:kschg-17"],
-  "paragraf:kschg-23": ["paragraf:kschg-24","paragraf:arbzg-15"],
+  "paragraf:kschg-23": ["paragraf:kschg-24","paragraf:arbzg-18"],
   "paragraf:kschg-24": ["paragraf:kschg-23","paragraf:jarbschg-61"],
   "paragraf:kschg-25": ["paragraf:kschg-7"],
   "paragraf:kschg-25a": ["paragraf:burlg-14"],
   "paragraf:kschg-3": ["paragraf:kschg-4","paragraf:kschg-1"],
-  "paragraf:kschg-4": ["paragraf:kschg-6","paragraf:kschg-3"],
-  "paragraf:kschg-5": ["paragraf:kschg-4","paragraf:kschg-6"],
-  "paragraf:kschg-6": ["paragraf:kschg-4","paragraf:tzbfg-17","faq:konflikte#1"],
-  "paragraf:kschg-7": ["paragraf:kschg-13","paragraf:kschg-6"],
+  "paragraf:kschg-4": ["paragraf:kschg-3","paragraf:kschg-6"],
+  "paragraf:kschg-5": ["paragraf:kschg-4","paragraf:tzbfg-17"],
+  "paragraf:kschg-6": ["paragraf:kschg-4","paragraf:tzbfg-17"],
+  "paragraf:kschg-7": ["paragraf:kschg-6","paragraf:kschg-13"],
   "paragraf:kschg-8": ["paragraf:kschg-2","paragraf:kschg-1"],
-  "paragraf:kschg-9": ["paragraf:kschg-13","paragraf:kschg-1a"],
+  "paragraf:kschg-9": ["paragraf:kschg-13","paragraf:kschg-2"],
   "paragraf:tzbfg-1": ["paragraf:tzbfg-6","paragraf:tzbfg-23","quelle:gesetz-tzbfg"],
   "paragraf:tzbfg-10": ["paragraf:tzbfg-19","paragraf:tzbfg-6"],
-  "paragraf:tzbfg-11": ["paragraf:tzbfg-16","paragraf:kschg-16"],
+  "paragraf:tzbfg-11": ["paragraf:kschg-16","paragraf:tzbfg-16"],
   "paragraf:tzbfg-12": ["paragraf:tzbfg-8","paragraf:tzbfg-9a","artikel:arbeitszeit-erwachsene"],
   "paragraf:tzbfg-13": ["paragraf:tzbfg-8","paragraf:tzbfg-9"],
   "paragraf:tzbfg-14": ["faq:ende-uebernahme#2","paragraf:tzbfg-15","paragraf:tzbfg-3","quelle:gesetz-tzbfg"],
   "paragraf:tzbfg-15": ["paragraf:tzbfg-17","paragraf:tzbfg-14","faq:ende-uebernahme#2"],
   "paragraf:tzbfg-16": ["paragraf:tzbfg-17","paragraf:tzbfg-15","faq:ende-uebernahme#2"],
   "paragraf:tzbfg-17": ["paragraf:tzbfg-16","paragraf:tzbfg-15","faq:ende-uebernahme#2"],
-  "paragraf:tzbfg-18": ["paragraf:tzbfg-7","paragraf:tzbfg-20","quelle:gesetz-tzbfg"],
+  "paragraf:tzbfg-18": ["paragraf:tzbfg-7","paragraf:tzbfg-20"],
   "paragraf:tzbfg-19": ["paragraf:tzbfg-10","paragraf:tzbfg-20","quelle:gesetz-tzbfg"],
   "paragraf:tzbfg-2": ["paragraf:tzbfg-4","paragraf:tzbfg-3"],
   "paragraf:tzbfg-20": ["paragraf:tzbfg-18","paragraf:tzbfg-19","quelle:gesetz-tzbfg"],
   "paragraf:tzbfg-21": ["quelle:gesetz-tzbfg","paragraf:tzbfg-23","paragraf:tzbfg-16"],
   "paragraf:tzbfg-22": ["paragraf:tzbfg-23","paragraf:arbzg-19"],
-  "paragraf:tzbfg-23": ["quelle:gesetz-tzbfg","paragraf:tzbfg-1","paragraf:tzbfg-21"],
-  "paragraf:tzbfg-3": ["paragraf:tzbfg-14","paragraf:tzbfg-4"],
+  "paragraf:tzbfg-23": ["paragraf:tzbfg-1","quelle:gesetz-tzbfg","paragraf:tzbfg-21"],
+  "paragraf:tzbfg-3": ["paragraf:tzbfg-14","paragraf:tzbfg-18"],
   "paragraf:tzbfg-4": ["paragraf:tzbfg-2","paragraf:tzbfg-14"],
-  "paragraf:tzbfg-5": ["paragraf:tzbfg-23","paragraf:tzbfg-6"],
+  "paragraf:tzbfg-5": ["paragraf:tzbfg-23","paragraf:tzbfg-22"],
   "paragraf:tzbfg-6": ["paragraf:tzbfg-10","paragraf:tzbfg-1","quelle:gesetz-tzbfg"],
   "paragraf:tzbfg-7": ["paragraf:tzbfg-9","paragraf:tzbfg-18"],
   "paragraf:tzbfg-8": ["paragraf:tzbfg-9a","paragraf:tzbfg-12"],
-  "paragraf:tzbfg-9": ["paragraf:tzbfg-7","paragraf:tzbfg-8","quelle:gesetz-tzbfg"],
+  "paragraf:tzbfg-9": ["paragraf:tzbfg-7","paragraf:tzbfg-8"],
   "paragraf:tzbfg-9a": ["paragraf:tzbfg-8","paragraf:tzbfg-12"],
   "quelle:anmeldebogen-extern": ["vorlage:externenpruefung","artikel:abschlusspruefung"],
   "quelle:antrag-ausbilder-gartenbau": ["faq:ausbilder#2","vorlage:anerkennung-ausbilder","quelle:antrag-ausbildungsstaette-gartenbau","artikel:ausbildereignung-ausnahme"],
@@ -9228,38 +9265,36 @@ window.NACHBARN = {
   "quelle:ba-weisung-eq": ["faq:einstiegsqualifizierung#0","quelle:gesetz-eqfao"],
   "quelle:bav": ["quelle:praktikantenvertrag","faq:eintragung#0","liste:eintragung"],
   "quelle:bav-abmeldung": ["vorlage:aufloesungsvertrag","quelle:bav-aenderung"],
-  "quelle:bav-aenderung": ["vorlage:vertragsaenderung","artikel:teilzeit-verkuerzung","quelle:bav-abmeldung","paragraf:bbig-8","paragraf:bbig-7a"],
+  "quelle:bav-aenderung": ["vorlage:vertragsaenderung","artikel:teilzeit-verkuerzung","paragraf:bbig-8","quelle:bav-abmeldung","paragraf:bbig-7a"],
   "quelle:bav-hinweise": ["faq:ausbilder#2","liste:eintragung"],
   "quelle:bav-zusatz-praktikum": ["quelle:rp-unterlagen-ausbildende"],
   "quelle:besondere-richtlinien-pruefung": ["faq:abschlusspruefung#5","artikel:fw-inhalte-pruefung","quelle:pruefungsplan-winter-2027"],
   "quelle:bibb-ausbildung-gestalten": ["quelle:ha-174"],
   "quelle:bildungsserver-agrar": ["quelle:ausbv-agrarservice","faq:eintragung#0"],
-  "quelle:eq-ausbildungsnachweis": ["quelle:eq-betriebliches-zeugnis","artikel:berichtsheft"],
+  "quelle:eq-ausbildungsnachweis": ["quelle:eq-betriebliches-zeugnis","faq:einstiegsqualifizierung#6","artikel:berichtsheft"],
   "quelle:eq-betriebliches-zeugnis": ["quelle:eq-vertrag-gaertner","artikel:einstiegsqualifizierung","liste:einstiegsqualifizierung"],
   "quelle:eq-vertrag-gaertner": ["artikel:einstiegsqualifizierung","quelle:eq-betriebliches-zeugnis","liste:einstiegsqualifizierung"],
   "quelle:gaertnausbv-anlage3a": ["quelle:ueba-galabau"],
   "quelle:gesetz-aevo": ["paragraf:aevo-2","paragraf:aevo-1"],
-  "quelle:gesetz-arbschg": ["paragraf:arbschg-12","quelle:gesetz-kschg","paragraf:arbschg-15"],
+  "quelle:gesetz-arbschg": ["paragraf:arbschg-12","paragraf:arbschg-15","quelle:gesetz-kschg"],
   "quelle:gesetz-arbzg": ["quelle:gesetz-burlg","artikel:arbeitszeit-erwachsene"],
   "quelle:gesetz-bafoeg": ["quelle:ba-bab"],
-  "quelle:gesetz-bbig": ["paragraf:bbig-9","quelle:gesetz-bafoeg","paragraf:bbig-1"],
+  "quelle:gesetz-bbig": ["paragraf:bbig-9","quelle:gesetz-bafoeg","paragraf:bbig-25"],
   "quelle:gesetz-burlg": ["quelle:gesetz-arbzg","paragraf:burlg-1"],
   "quelle:gesetz-entgfg": ["paragraf:entgfg-1"],
   "quelle:gesetz-eqfao": ["faq:einstiegsqualifizierung#0","quelle:ba-weisung-eq","liste:einstiegsqualifizierung"],
-  "quelle:gesetz-gaertnausbv": ["quelle:plan-gaertner-galabau"],
   "quelle:gesetz-gartausbsteignv": ["quelle:merkblatt-anerkennung-ausbildungsstaette","paragraf:bbig-27","faq:einstiegsqualifizierung#0","artikel:fw-betrieb"],
   "quelle:gesetz-gbfwvo": ["quelle:plan-fachwerker-galabau","artikel:fw-grundlagen","faq:ausbildereignung-ausnahme#2"],
   "quelle:gesetz-jarbschg": ["paragraf:jarbschg-48","artikel:arbeitszeit-jugendliche","paragraf:jarbschg-14","faq:jugendliche#4","quelle:gesetz-arbzg"],
-  "quelle:gesetz-lwhwpruefanerkv": ["artikel:ausbildereignung-ausnahme","vorlage:ausbildereignung-ohne-meister","artikel:ausbilder","paragraf:aevo-4","paragraf:bbig-27"],
+  "quelle:gesetz-lwhwpruefanerkv": ["artikel:ausbildereignung-ausnahme","vorlage:ausbildereignung-ohne-meister","artikel:ausbilder","paragraf:bbig-27","paragraf:aevo-4","quelle:vwv-ausbildungsstaetten-lw"],
   "quelle:gesetz-milog": ["faq:einstiegsqualifizierung#4"],
-  "quelle:gesetz-tzbfg": ["paragraf:tzbfg-23","paragraf:tzbfg-21","faq:ende-uebernahme#2","quelle:gesetz-arbzg"],
-  "quelle:ha-096": ["vorlage:externenpruefung","quelle:ha-129","paragraf:bbig-55","paragraf:bbig-46","faq:abschlusspruefung#4"],
-  "quelle:ha-120": ["quelle:ha-096","paragraf:bbig-48"],
-  "quelle:ha-129": ["paragraf:bbig-8","faq:teilzeit-verkuerzung#0","quelle:ha-096","paragraf:bbig-7a","faq:fehlzeiten-zulassung#1"],
-  "quelle:ha-136": ["quelle:gesetz-gbfwvo","paragraf:bbig-66"],
+  "quelle:gesetz-tzbfg": ["paragraf:tzbfg-21","paragraf:tzbfg-23","faq:ende-uebernahme#2","quelle:gesetz-arbzg"],
+  "quelle:ha-096": ["vorlage:externenpruefung","quelle:ha-129","paragraf:bbig-55","faq:abschlusspruefung#4","paragraf:bbig-46"],
+  "quelle:ha-129": ["paragraf:bbig-8","artikel:teilzeit-verkuerzung","quelle:ha-096","paragraf:bbig-7a","faq:fehlzeiten-zulassung#1"],
+  "quelle:ha-136": ["quelle:gesetz-gbfwvo","paragraf:bbig-66","paragraf:bbig-9"],
   "quelle:ha-154": ["faq:fw-betrieb#2"],
   "quelle:ha-156": ["quelle:ha-162","artikel:berichtsheft"],
-  "quelle:ha-162": ["quelle:gesetz-gartausbsteignv","paragraf:bbig-27","faq:ausbilder#4"],
+  "quelle:ha-162": ["quelle:merkblatt-anerkennung-ausbildungsstaette","paragraf:bbig-27","faq:ausbilder#4"],
   "quelle:ha-174": ["quelle:ha-129","paragraf:bbig-7a","vorlage:teilzeitausbildung"],
   "quelle:hswt-landschaftsbau": ["artikel:verbundstudium-landschaftsbau"],
   "quelle:ihk-fehlzeiten": ["artikel:fehlzeiten-zulassung"],
@@ -9271,13 +9306,13 @@ window.NACHBARN = {
   "quelle:lra-ka-faq": ["quelle:lra-ka-infodienst","faq:konflikte#0"],
   "quelle:lra-ka-infodienst": ["quelle:lra-ka-faq"],
   "quelle:lw-bw-rechtsgrundlagen": ["quelle:vwv-bbil"],
-  "quelle:merkblatt-anerkennung-ausbildungsstaette": ["quelle:gesetz-gartausbsteignv","faq:ausbilder#3","paragraf:bbig-27"],
+  "quelle:merkblatt-anerkennung-ausbildungsstaette": ["quelle:gesetz-gartausbsteignv","artikel:ausbilder","paragraf:bbig-27"],
   "quelle:pflanze-bw": ["quelle:pflanzenlisten"],
   "quelle:pflanzenlisten": ["quelle:pflanze-bw"],
-  "quelle:plan-fachwerker-baumschule": ["quelle:plan-gaertner-baumschule","faq:eintragung#0","artikel:fw-grundlagen"],
+  "quelle:plan-fachwerker-baumschule": ["quelle:plan-gaertner-baumschule","artikel:fw-grundlagen","faq:eintragung#0"],
   "quelle:plan-fachwerker-friedhofsgaertnerei": ["quelle:plan-gaertner-friedhofsgaertnerei","faq:eintragung#0","artikel:fw-grundlagen"],
   "quelle:plan-fachwerker-galabau": ["quelle:plan-gaertner-galabau","faq:eintragung#0","artikel:fw-grundlagen"],
-  "quelle:plan-fachwerker-gemuesebau": ["quelle:plan-gaertner-gemuesebau","faq:eintragung#0"],
+  "quelle:plan-fachwerker-gemuesebau": ["quelle:plan-gaertner-gemuesebau","artikel:fw-grundlagen"],
   "quelle:plan-fachwerker-obstbau": ["quelle:plan-gaertner-obstbau","faq:eintragung#0"],
   "quelle:plan-fachwerker-staudengaertnerei": ["quelle:plan-gaertner-staudengaertnerei","artikel:fw-grundlagen","faq:eintragung#0"],
   "quelle:plan-fachwerker-zierpflanzenbau": ["quelle:plan-gaertner-zierpflanzenbau","faq:eintragung#0"],
@@ -9288,34 +9323,35 @@ window.NACHBARN = {
   "quelle:plan-gaertner-obstbau": ["quelle:plan-fachwerker-obstbau","faq:eintragung#0"],
   "quelle:plan-gaertner-staudengaertnerei": ["quelle:plan-fachwerker-staudengaertnerei","faq:eintragung#0"],
   "quelle:plan-gaertner-zierpflanzenbau": ["quelle:plan-fachwerker-zierpflanzenbau","faq:eintragung#0"],
-  "quelle:rp-anerkennung": ["faq:ausbilder#3","vorlage:anerkennung-ausbildungsbetrieb","quelle:gesetz-gartausbsteignv"],
-  "quelle:rp-gaertner-portal": ["quelle:rp-meisterpruefung-gartenbau","artikel:zustaendige-stelle"],
-  "quelle:rp-meisterpruefung-gartenbau": ["quelle:rp-gaertner-portal","faq:ausbilder#0","faq:eintragung#0"],
+  "quelle:rp-anerkennung": ["faq:ausbilder#3","vorlage:anerkennung-ausbildungsbetrieb"],
+  "quelle:rp-gaertner-portal": ["quelle:berichtsheft-gaertner","artikel:zustaendige-stelle","faq:ausbilder#2"],
+  "quelle:rp-meisterpruefung-gartenbau": ["quelle:rp-gaertner-portal","faq:eintragung#0","faq:ausbilder#0"],
   "quelle:rp-unterlagen-ausbildende": ["quelle:ueba-deula"],
   "quelle:schule-anmeldungen": ["quelle:rp-gaertner-portal"],
-  "quelle:urlaub-erwerbsgartenbau": ["quelle:urlaub-galabau","karte:urlaub"],
+  "quelle:urlaub-erwerbsgartenbau": ["artikel:urlaub","quelle:urlaub-galabau","karte:urlaub-tarif","paragraf:jarbschg-19","paragraf:burlg-3","artikel:arbeitszeit-jugendliche"],
+  "quelle:urlaub-galabau": ["faq:urlaub#1","quelle:urlaub-erwerbsgartenbau","karte:urlaub-tarif"],
   "quelle:verguetung-tabelle": ["quelle:plan-gaertner-galabau"],
-  "quelle:vwv-ausbildungsstaetten-lw": ["quelle:gesetz-gartausbsteignv","paragraf:bbig-27","paragraf:bbig-32"],
-  "quelle:vwv-bbig-zuvo": ["quelle:vwv-zustaendigkeiten-rp","artikel:zustaendige-stelle","paragraf:bbig-71","paragraf:bbig-81"],
+  "quelle:vwv-ausbildungsstaetten-lw": ["quelle:vwv-gutachterausschuss-lw","paragraf:bbig-27","paragraf:bbig-32"],
+  "quelle:vwv-bbig-zuvo": ["quelle:vwv-zustaendigkeiten-rp","artikel:zustaendige-stelle","paragraf:bbig-71","paragraf:bbig-75b"],
   "quelle:vwv-zustaendigkeiten-rp": ["quelle:vwv-bbig-zuvo","artikel:zustaendige-stelle"],
-  "vorlage:anerkennung-ausbilder": ["quelle:antrag-ausbilder-gartenbau","vorlage:anerkennung-ausbildungsbetrieb","vorlage:interesse-gaertner","faq:ausbilder#2","quelle:antrag-ausbildungsstaette-gartenbau"],
-  "vorlage:anerkennung-ausbildungsbetrieb": ["vorlage:berichtsheft-erinnerung","vorlage:anerkennung-ausbilder","faq:ausbilder#4","quelle:rp-anerkennung"],
-  "vorlage:ap-anmeldung": ["vorlage:stellungnahme-ausbildungsstand","vorlage:vertragsunterlagen"],
+  "vorlage:anerkennung-ausbilder": ["quelle:antrag-ausbilder-gartenbau","vorlage:interesse-gaertner","vorlage:anerkennung-ausbildungsbetrieb","faq:ausbilder#2","quelle:antrag-ausbildungsstaette-gartenbau"],
+  "vorlage:anerkennung-ausbildungsbetrieb": ["vorlage:anerkennung-ausbilder","vorlage:berichtsheft-erinnerung","faq:ausbilder#4","quelle:rp-anerkennung"],
+  "vorlage:ap-anmeldung": ["vorlage:stellungnahme-ausbildungsstand","vorlage:betriebsbesuch-ankuendigung","liste:ap-anmeldung"],
   "vorlage:aufloesungsvertrag": ["vorlage:vertragsaenderung","vorlage:vertragsverlaengerung-pruefung","quelle:bav-abmeldung"],
-  "vorlage:ausbildereignung-ohne-meister": ["quelle:gesetz-lwhwpruefanerkv","artikel:ausbildereignung-ausnahme","vorlage:anerkennung-ausbildungsbetrieb"],
-  "vorlage:ausbildung-mit-kind": ["vorlage:teilzeitausbildung","vorlage:vertragsunterlagen"],
+  "vorlage:ausbildereignung-ohne-meister": ["quelle:gesetz-lwhwpruefanerkv","artikel:ausbildereignung-ausnahme","vorlage:anerkennung-ausbilder"],
+  "vorlage:ausbildung-mit-kind": ["vorlage:teilzeitausbildung","vorlage:betriebsbesuch-ankuendigung"],
   "vorlage:berichtsheft-erinnerung": ["vorlage:fehlende-unterlagen","vorlage:stellungnahme-ausbildungsstand","artikel:berichtsheft"],
-  "vorlage:betriebsbesuch-ankuendigung": ["vorlage:vertragsunterlagen","vorlage:ap-anmeldung","liste:betriebsbesuch"],
-  "vorlage:externenpruefung": ["quelle:ha-096","faq:abschlusspruefung#4","vorlage:anerkennung-ausbildungsbetrieb","vorlage:ap-anmeldung","quelle:anmeldebogen-extern"],
-  "vorlage:fehlende-unterlagen": ["vorlage:berichtsheft-erinnerung","vorlage:aufloesungsvertrag"],
-  "vorlage:interesse-fachwerker": ["vorlage:interesse-gaertner","vorlage:teilzeitausbildung","faq:einstiegsqualifizierung#7","artikel:fw-grundlagen"],
+  "vorlage:betriebsbesuch-ankuendigung": ["vorlage:ap-anmeldung","vorlage:vertragsunterlagen","liste:betriebsbesuch"],
+  "vorlage:externenpruefung": ["quelle:ha-096","faq:abschlusspruefung#4","vorlage:anerkennung-ausbildungsbetrieb","quelle:anmeldebogen-extern","vorlage:ap-anmeldung"],
+  "vorlage:fehlende-unterlagen": ["vorlage:berichtsheft-erinnerung","vorlage:vertragsverlaengerung-pruefung"],
+  "vorlage:interesse-fachwerker": ["vorlage:interesse-gaertner","vorlage:teilzeitausbildung","artikel:fw-grundlagen","faq:einstiegsqualifizierung#7"],
   "vorlage:interesse-gaertner": ["vorlage:interesse-fachwerker","vorlage:anerkennung-ausbilder","quelle:plan-gaertner-galabau"],
   "vorlage:pruefung-nachteilsausgleich": ["vorlage:vertragsaenderung","vorlage:vertragsverlaengerung-pruefung"],
-  "vorlage:stellungnahme-ausbildungsstand": ["vorlage:berichtsheft-erinnerung","vorlage:ap-anmeldung","liste:fehlzeiten"],
+  "vorlage:stellungnahme-ausbildungsstand": ["vorlage:berichtsheft-erinnerung","vorlage:vertragsverlaengerung-pruefung","liste:fehlzeiten"],
   "vorlage:teilzeitausbildung": ["vorlage:ausbildung-mit-kind","vorlage:interesse-fachwerker","quelle:ha-174"],
   "vorlage:vertragsaenderung": ["vorlage:aufloesungsvertrag","vorlage:vertragsverlaengerung-pruefung","quelle:bav-aenderung"],
-  "vorlage:vertragsunterlagen": ["vorlage:vertragsaenderung","vorlage:betriebsbesuch-ankuendigung"],
-  "vorlage:vertragsverlaengerung-pruefung": ["vorlage:aufloesungsvertrag","vorlage:vertragsaenderung","artikel:nichtbestehen","faq:fehlzeiten-zulassung#6"]
+  "vorlage:vertragsunterlagen": ["vorlage:vertragsaenderung","vorlage:ap-anmeldung"],
+  "vorlage:vertragsverlaengerung-pruefung": ["vorlage:aufloesungsvertrag","vorlage:vertragsaenderung","artikel:nichtbestehen"]
   }
 };
 
@@ -9389,12 +9425,14 @@ window.ABLAUFDATEN = {
 // Nicht von Hand bearbeiten. Das Werkzeug liest nur diese Datei — es prüft
 // selbst nichts im Netz (Zero-Trust). Neu erzeugen: siehe README „Aktualität“.
 window.PRUEFSTAND = {
- "geprueft": "2026-10-26",
+ "geprueft": "2026-12-07",
  "zaehlung": {
-  "aktuell": 130,
+  "aktuell": 126,
   "weitergeleitet": 14,
   "alt": 6,
-  "geaendert": 1
+  "geaendert": 1,
+  "nicht-pruefbar": 1,
+  "laeuft-ab": 3
  },
  "quellen": {
   "bav": {
@@ -9410,9 +9448,6 @@ window.PRUEFSTAND = {
    "status": "aktuell"
   },
   "bav-hilfe-pdf": {
-   "status": "aktuell"
-  },
-  "gesetz-arbzg": {
    "status": "aktuell"
   },
   "bav-hinweise": {
@@ -9496,9 +9531,6 @@ window.PRUEFSTAND = {
   "rp-unterlagen-ausbildende": {
    "status": "aktuell"
   },
-  "gesetz-bbig": {
-   "status": "aktuell"
-  },
   "gesetz-gbfwvo": {
    "status": "weitergeleitet",
    "art": "link",
@@ -9509,9 +9541,6 @@ window.PRUEFSTAND = {
    "art": "intern",
    "hinweis": "Stand 12/2010 — keine Online-Fassung zum Vergleich; beim Herausgeber (RP Freiburg) nach einer neueren Fassung fragen"
   },
-  "gesetz-entgfg": {
-   "status": "aktuell"
-  },
   "antrag-ausbildungsstaette-gartenbau": {
    "status": "aktuell"
   },
@@ -9521,16 +9550,22 @@ window.PRUEFSTAND = {
   "rp-anerkennung": {
    "status": "aktuell"
   },
-  "gesetz-jarbschg": {
-   "status": "aktuell"
-  },
-  "gesetz-gaertnausbv": {
-   "status": "aktuell"
-  },
-  "gesetz-dsgvo": {
+  "gesetz-arbzg": {
    "status": "aktuell"
   },
   "gesetz-burlg": {
+   "status": "aktuell"
+  },
+  "gesetz-bbig": {
+   "status": "aktuell"
+  },
+  "gesetz-jarbschg": {
+   "status": "aktuell"
+  },
+  "gesetz-entgfg": {
+   "status": "aktuell"
+  },
+  "gesetz-gaertnausbv": {
    "status": "aktuell"
   },
   "gesetz-bgb": {
@@ -9560,13 +9595,16 @@ window.PRUEFSTAND = {
   "gesetz-aevo": {
    "status": "aktuell"
   },
-  "gesetz-tzbfg": {
-   "status": "aktuell"
-  },
   "ausbv-landwirt": {
    "status": "geaendert",
    "art": "gesetz",
-   "hinweis": "seit der letzten Prüfung geändert"
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026"
+  },
+  "gesetz-tzbfg": {
+   "status": "aktuell"
+  },
+  "ausbv-tierwirt": {
+   "status": "aktuell"
   },
   "ausbv-winzer": {
    "status": "aktuell"
@@ -9574,49 +9612,61 @@ window.PRUEFSTAND = {
   "ausbv-fischwirt": {
    "status": "aktuell"
   },
-  "ausbv-brenner": {
-   "status": "aktuell"
-  },
-  "ba-bab": {
-   "status": "aktuell"
-  },
-  "ausbv-tierwirt": {
-   "status": "aktuell"
-  },
   "ausbv-pferdewirt": {
    "status": "aktuell"
   },
-  "ba-ausbildungsgeld": {
-   "status": "aktuell"
-  },
-  "ausbv-forstwirt": {
-   "status": "aktuell"
-  },
-  "ba-berufenet": {
+  "ausbv-brenner": {
    "status": "aktuell"
   },
   "ausbv-agrarservice": {
    "status": "aktuell"
   },
-  "ba-asa": {
+  "ausbv-forstwirt": {
    "status": "aktuell"
   },
-  "ba-berufetv": {
+  "ausbv-pflanzentechnologe": {
    "status": "aktuell"
   },
   "ausbv-milchtechnologe": {
    "status": "aktuell"
   },
-  "ba-reha": {
-   "status": "aktuell"
-  },
-  "svlfg-unterweisung": {
+  "ausbv-revierjaeger": {
    "status": "aktuell"
   },
   "ausbv-milchw-laborant": {
    "status": "aktuell"
   },
+  "ausbv-hufbeschlag": {
+   "status": "aktuell"
+  },
+  "ausbv-hauswirtschafter": {
+   "status": "aktuell"
+  },
+  "gesetz-dsgvo": {
+   "status": "aktuell"
+  },
+  "ba-berufenet": {
+   "status": "aktuell"
+  },
+  "ba-bab": {
+   "status": "aktuell"
+  },
   "berichtsheft-gaertner": {
+   "status": "aktuell"
+  },
+  "ba-berufetv": {
+   "status": "aktuell"
+  },
+  "berichtsheft-galabau": {
+   "status": "aktuell"
+  },
+  "svlfg-unterweisung": {
+   "status": "aktuell"
+  },
+  "ba-ausbildungsgeld": {
+   "status": "aktuell"
+  },
+  "pflanzenlisten": {
    "status": "aktuell"
   },
   "anmeldebogen-extern": {
@@ -9627,46 +9677,36 @@ window.PRUEFSTAND = {
   "rp-gaertner-portal": {
    "status": "aktuell"
   },
-  "berichtsheft-galabau": {
+  "gesetz-gartausbsteignv": {
    "status": "aktuell"
   },
-  "ausbv-pflanzentechnologe": {
-   "status": "aktuell"
-  },
-  "ba-planetberuf": {
+  "gesetz-lwhwpruefanerkv": {
    "status": "aktuell"
   },
   "infodienst-gaertner": {
    "status": "aktuell"
   },
-  "pflanzenlisten": {
-   "status": "aktuell"
-  },
-  "ausbv-revierjaeger": {
-   "status": "aktuell"
-  },
   "pflanze-bw": {
+   "status": "aktuell"
+  },
+  "ba-reha": {
+   "status": "aktuell"
+  },
+  "hswt-landschaftsbau": {
+   "status": "nicht-pruefbar",
+   "art": "link",
+   "hinweis": "HTTP 401 — Server lässt keine automatische Prüfung zu"
+  },
+  "bildungsserver-agrar": {
    "status": "aktuell"
   },
   "lw-bw-rechtsgrundlagen": {
    "status": "aktuell"
   },
-  "ausbv-hauswirtschafter": {
+  "kmk-rahmenlehrplan": {
    "status": "aktuell"
   },
   "rp-meisterpruefung-gartenbau": {
-   "status": "aktuell"
-  },
-  "svlfg-checklisten": {
-   "status": "aktuell"
-  },
-  "bildungsserver-agrar": {
-   "status": "aktuell"
-  },
-  "ausbv-hufbeschlag": {
-   "status": "aktuell"
-  },
-  "kmk-rahmenlehrplan": {
    "status": "aktuell"
   },
   "bibb-ausbildung-gestalten": {
@@ -9675,7 +9715,10 @@ window.PRUEFSTAND = {
   "lra-ka-infodienst": {
    "status": "aktuell"
   },
-  "gesetz-gartausbsteignv": {
+  "ba-asa": {
+   "status": "aktuell"
+  },
+  "svlfg-betriebsanweisungen": {
    "status": "aktuell"
   },
   "vwv-berichtsheft": {
@@ -9691,14 +9734,6 @@ window.PRUEFSTAND = {
   "ka-buergerdienst-ap": {
    "status": "aktuell"
   },
-  "gesetz-lwhwpruefanerkv": {
-   "status": "aktuell"
-  },
-  "vwv-voaplandw": {
-   "status": "weitergeleitet",
-   "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000034591&query=JURISLINK%3AVVBW-MLR-20191122-04-SF"
-  },
   "lra-ka-faq": {
    "status": "aktuell"
   },
@@ -9710,7 +9745,18 @@ window.PRUEFSTAND = {
    "art": "intern",
    "hinweis": "Stand 08.08.1977 — keine Online-Fassung zum Vergleich; beim Herausgeber (MLR Baden-Württemberg) nach einer neueren Fassung fragen"
   },
-  "svlfg-betriebsanweisungen": {
+  "ba-planetberuf": {
+   "status": "aktuell"
+  },
+  "ha-156": {
+   "status": "aktuell"
+  },
+  "vwv-voaplandw": {
+   "status": "weitergeleitet",
+   "art": "link",
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-04-SF"
+  },
+  "svlfg-checklisten": {
    "status": "aktuell"
   },
   "pruefungsschreiben-winter-2027": {
@@ -9743,18 +9789,15 @@ window.PRUEFSTAND = {
    "art": "link",
    "hinweis": "vorübergehend weitergeleitet nach https://lobw.kultus-bw.de/koos/Benutzer/Anmeldung?ReturnUrl=%2Fkoos%2Fhome%2Fuebersicht"
   },
-  "hswt-landschaftsbau": {
-   "status": "aktuell"
-  },
-  "ha-156": {
+  "ha-174": {
    "status": "aktuell"
   },
   "vwv-zwischenpruefung-lw": {
    "status": "weitergeleitet",
    "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000034593&query=JURISLINK%3AVVBW-MLR-20191122-05-SF"
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-05-SF"
   },
-  "ha-174": {
+  "gaertnausbv-anlage3a": {
    "status": "aktuell"
   },
   "ausbildung-farm": {
@@ -9763,26 +9806,18 @@ window.PRUEFSTAND = {
   "vwv-ausbildungsstaetten-lw": {
    "status": "weitergeleitet",
    "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000031680&query=JURISLINK%3AVVBW-MLR-20191122-03-SF"
-  },
-  "gaertnausbv-anlage3a": {
-   "status": "aktuell"
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-03-SF"
   },
   "ha-129": {
    "status": "aktuell"
   },
+  "gesetz-bzrg": {
+   "status": "aktuell"
+  },
+  "gesetz-milog": {
+   "status": "aktuell"
+  },
   "ihk-fehlzeiten": {
-   "status": "aktuell"
-  },
-  "vwv-gutachterausschuss-lw": {
-   "status": "weitergeleitet",
-   "art": "link",
-   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=VVBW-VVBW000031679&query=JURISLINK%3AVVBW-MLR-20191122-02-SF"
-  },
-  "ba-weisung-eq": {
-   "status": "aktuell"
-  },
-  "gesetz-eqfao": {
    "status": "aktuell"
   },
   "eq-vertrag-gaertner": {
@@ -9806,25 +9841,27 @@ window.PRUEFSTAND = {
   "praktikantenvertrag-berufsorientierung": {
    "status": "aktuell"
   },
-  "gesetz-bzrg": {
+  "vwv-gutachterausschuss-lw": {
+   "status": "weitergeleitet",
+   "art": "link",
+   "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?query=JURISLINK%3AVVBW-MLR-20191122-02-SF"
+  },
+  "ba-weisung-eq": {
    "status": "aktuell"
   },
-  "gesetz-milog": {
+  "gesetz-eqfao": {
    "status": "aktuell"
   },
   "ha-120": {
+   "status": "aktuell"
+  },
+  "ha-096": {
    "status": "aktuell"
   },
   "vwv-bbig-zuvo": {
    "status": "weitergeleitet",
    "art": "link",
    "hinweis": "vorübergehend weitergeleitet nach https://www.landesrecht-bw.de/bsbw/?docId=jlr-NNLBW00007C37&query=JURISLINK%3A%22BBiGZustV+BW%22"
-  },
-  "betriebe-datenbank": {
-   "status": "aktuell"
-  },
-  "ha-096": {
-   "status": "aktuell"
   },
   "ha-136": {
    "status": "aktuell"
@@ -9834,6 +9871,10 @@ window.PRUEFSTAND = {
   },
   "ha-162": {
    "status": "aktuell"
+  },
+  "betriebe-datenbank": {
+   "status": "aktuell",
+   "uebernommen": "2026-11-30"
   },
   "merkblatt-anerkennung-ausbildungsstaette": {
    "status": "alt",
@@ -9863,283 +9904,317 @@ window.PRUEFSTAND = {
   "bbig_2005": {
    "stand": "Neugefasst durch Bek. v. 16.4.2025 I Nr. 117; 2025 I Nr. 129;; geändert durch Art. 9 G v. 28.10.2025 I Nr. 259",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-bbig"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "jarbschg": {
    "stand": "Zuletzt geändert durch Art. 53 G v. 23.10.2024 I Nr. 323",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-jarbschg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "arbzg": {
    "stand": "Zuletzt geändert durch Art. 52 G v. 23.10.2024 I Nr. 323",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-arbzg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "burlg": {
    "stand": "Zuletzt geändert durch Art. 3 Abs. 3 G v. 20.4.2013 I 868",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-burlg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "entgfg": {
    "stand": "Zuletzt geändert durch Art. 2 Abs. 7 G v. 12.5.2026 I Nr. 143",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-entgfg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "g_rtnausbv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-gaertnausbv",
     "gaertnausbv-anlage3a"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "bgb": {
    "stand": "Neugefasst durch Bek. v. 2.1.2002 I 42, 2909; 2003, 738;; zuletzt geändert durch Art. 6 G v. 23.7.2026 I Nr. 226",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-bgb"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "arbschg": {
    "stand": "Zuletzt geändert durch Art. 7 G v. 22.12.2025 I Nr. 369; Änderung der Inhaltsübersicht durch Art. 1 Nr. 1 V v. 23.10.2013 I 3882 ist nicht ausführbar, da dieses G keine amtliche Inhaltsübersicht hat",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-arbschg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "kschg": {
    "stand": "Neugefasst durch Bek. v. 25.8.1969 I 1317; Zuletzt geändert durch Art. 2 G v. 14.6.2021 I 1762",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-kschg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "betrvg": {
    "stand": "Neugefasst durch Bek. v. 25.9.2001 I 2518; Zuletzt geändert durch Art. 1 G v. 19.7.2024 I Nr. 248",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-betrvg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "sgb_3": {
    "stand": "Zuletzt geändert durch Art. 1a G v. 24.7.2026 I Nr. 228",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-sgb3"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "sgb_4": {
    "stand": "Neugefasst durch Bek. v. 12.11.2009 I 3710, 3973; 2011 I 363;; zuletzt geändert durch Art. 2 G v. 24.7.2026 I Nr. 228",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-sgb4"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "sgb_9_2018": {
    "stand": "Zuletzt geändert durch Art. 2b G v. 24.7.2026 I Nr. 228",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-sgb9"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "baf_g": {
    "stand": "Neugefasst durch Bek. v. 7.12.2010 I 1952; 2012 I 197;; zuletzt geändert durch Art. 11 Abs. 1 G v. 16.4.2026 I Nr. 107",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-bafoeg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "ausbeignv_2009": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-aevo"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "tzbfg": {
    "stand": "Zuletzt geändert durch Art. 7 G v. 20.7.2022 I 1174",
    "status": "aktuell",
-   "hinweis": "Volltext entspricht dem amtlichen Stand",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-tzbfg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "lwausbv_1995": {
    "stand": "V aufgeh. durch § 11 dieser V, dieser idF d. Art. 2 V v. 14.10.2026 I Nr. 311, mit Ablauf des 31.7.2027; Geändert durch Art. 2 V v. 14.10.2026 I Nr. 311; Ersetzt durch V 806-22-1-168 v. 14.10.2026 I Nr. 311 (LwAusbV 2027)",
    "status": "geaendert",
-   "hinweis": "seit der letzten Prüfung geändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-landwirt"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "winzerausbv_1997": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-winzer"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "fischwausbv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-fischwirt"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "brennausbv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-brenner"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "twirtausbv_2005": {
    "stand": "Geändert durch Art. 1 V v. 23.2.2006 I 465",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-tierwirt"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "pfwirtausbv_2010": {
    "stand": "Geändert durch Art. 1 V v. 11.8.2011 I 1723",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-pferdewirt"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "forstwiausbv_1998": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-forstwirt"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "agrarausbv": {
    "stand": "Geändert durch Art. 1 V v. 6.5.2013 I 1250",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-agrarservice"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "milchtausbv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-milchtechnologe"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "milchlausbv_2013": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-milchw-laborant"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "pflanztechnausbv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-pflanzentechnologe"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "revjausbv_2010": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-revierjaeger"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "hawiausbv": {
    "stand": "Ersetzt V 806-21-1-273 v. 30.6.1999 I 1495 (HwirtAusbV 1999)",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-hauswirtschafter"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "hufbeschlv": {
    "stand": "",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "ausbv-hufbeschlag"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "gartausbsteignv": {
    "stand": "Geändert durch Art. 6 Abs. 19 G v. 23.5.2017 I 1228",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-gartausbsteignv"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "lwhwpr_fanerkv": {
    "stand": "Geändert durch Art. 2 V v. 11.8.2011 I 1723",
    "status": "aktuell",
-   "hinweis": "Stand erfasst",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-lwhwpruefanerkv"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "bzrg": {
    "stand": "Neugefasst durch Bek. v. 21.9.1984 I 1229, 1985 I 195;; zuletzt geändert durch Art. 4 G v. 18.6.2026 I Nr. 183; Änderung durch Art. 15 Abs. 15 G v. 3.7.2026 I Nr. 199 textlich nachgewiesen, dokumentarisch noch nicht abschließend bearbeitet; Mittelbare Änderung durch Art. 154a Nr. 3 Buchst. a G v. 20.11.2019 I 1626 ist nicht ausführbar, da das geänderte G v. 21.6.2019 I 846 zum Zeitpunkt des Inkrafttretens des mittelbaren Änderungsgesetzes bereits zum 1.11.2019 in Kraft getreten war",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-bzrg"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   },
   "milog": {
    "stand": "Zuletzt geändert durch Art. 8 Abs. 3 G v. 12.5.2026 I Nr. 137",
    "status": "aktuell",
-   "hinweis": "Stand unverändert",
+   "hinweis": "von hier aus nicht erreichbar — Stand der Prüfung vom 26.10.2026",
    "quellen": [
     "gesetz-milog"
-   ]
+   ],
+   "uebernommen": "2026-10-26"
   }
  },
  "ablauf": [
   {
    "id": "miav",
    "was": "Mindestausbildungsvergütung — Tabelle bis Ausbildungsbeginn 2026",
-   "status": "aktuell",
-   "hinweis": "gültig bis 31.12.2026",
+   "status": "laeuft-ab",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Wert für Ausbildungsbeginn 2027 eintragen — er wird bis 1. November im Bundesgesetzblatt bekannt gemacht (§ 17 Abs. 2 BBiG); die Staffel +18/+35/+40 % mitrechnen.",
    "wo": [
@@ -10151,8 +10226,8 @@ window.PRUEFSTAND = {
   {
    "id": "infoblatt-azubis",
    "was": "Infoblatt für Auszubildende 2026",
-   "status": "aktuell",
-   "hinweis": "gültig bis 31.12.2026",
+   "status": "laeuft-ab",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Infoblatt des Folgejahres von der Landwirtschaftsverwaltung holen und Quelle `infoblatt-azubi` (Datei, Titel, Stand) umstellen.",
    "wo": [
@@ -10163,8 +10238,8 @@ window.PRUEFSTAND = {
   {
    "id": "goae-jarbsch",
    "was": "Hinweis: neue Gebührenordnung für Ärzte „frühestens 2027“ (Jugendarbeitsschutzuntersuchung)",
-   "status": "aktuell",
-   "hinweis": "gültig bis 31.12.2026",
+   "status": "laeuft-ab",
+   "hinweis": "läuft in 24 Tagen ab (31.12.2026)",
    "gueltigBis": "2026-12-31",
    "aufgabe": "Prüfen, ob die neue GOÄ in Kraft ist, und den Abschnitt entsprechend umstellen.",
    "wo": [
@@ -10197,7 +10272,10 @@ window.PRUEFSTAND = {
    ]
   }
  ],
- "unerreichbar": {}
+ "unerreichbar": {
+  "www.gesetze-im-internet.de": 74,
+  "lel.lgl-bw.de": 1
+ }
 };
 
 </script>
@@ -11863,7 +11941,9 @@ window.PRUEFSTAND = {
     if (!N) return;
     N.karten.forEach(function (k) {
       var inhalt = "";
-      if (k.tabelle) inhalt += k.tabelle.spalten.join(" ") + " " + k.tabelle.zeilen.map(function (z) { return z.join(" "); }).join(" ");
+      (k.tabellen || (k.tabelle ? [k.tabelle] : [])).forEach(function (t) {
+        inhalt += (t.titel || "") + " " + t.spalten.join(" ") + " " + t.zeilen.map(function (z) { return z.join(" "); }).join(" ");
+      });
       if (k.liste) inhalt += k.liste.map(function (e) { return e.t + " " + e.text; }).join(" ");
       NINDEX.push({
         karte: k,
@@ -13198,15 +13278,16 @@ window.PRUEFSTAND = {
       if (k.kurz) h += '<p class="bw-klein">' + fmtInline(k.kurz) + "</p>";
       if (k.rechner) h += rechnerHtml(k.rechner);
       if (k.jahreskreis) h += jahreskreisHtml(k.jahreskreis);
-      if (k.tabelle) {
+      (k.tabellen || (k.tabelle ? [k.tabelle] : [])).forEach(function (t) {
+        if (t.titel) h += '<h3 class="karten-tabelle-titel">' + esc(t.titel) + "</h3>";
         h += '<div class="tabellen-rahmen"><table class="bw-table"><thead><tr>' +
-          k.tabelle.spalten.map(function (s) { return "<th scope=\"col\">" + esc(s) + "</th>"; }).join("") +
+          t.spalten.map(function (s) { return "<th scope=\"col\">" + esc(s) + "</th>"; }).join("") +
           "</tr></thead><tbody>" +
-          k.tabelle.zeilen.map(function (z, i) {
-            return '<tr' + (k.tabelle.markiereZeile === i ? ' class="zeile--aktuell"' : "") + ">" +
+          t.zeilen.map(function (z, i) {
+            return '<tr' + (t.markiereZeile === i ? ' class="zeile--aktuell"' : "") + ">" +
               z.map(function (zelle, s) { return s === 0 ? '<th scope="row">' + esc(zelle) + "</th>" : "<td>" + fmtInline(zelle) + "</td>"; }).join("") + "</tr>";
           }).join("") + "</tbody></table></div>";
-      }
+      });
       if (k.liste) {
         h += '<div class="fach-raster">' + k.liste.map(function (e) {
           var link = "";
@@ -13261,11 +13342,73 @@ window.PRUEFSTAND = {
     if (!reihe || ausbildungsjahr < 1 || ausbildungsjahr > 4) return null;
     return reihe[ausbildungsjahr - 1];
   }
+  // Urlaub nach Gesetz und Tarif (S53). Tarifwerte aus den Urlaubstabellen
+  // der Regierungspräsidien (formulare/urlaubstabelle-erwerbsgartenbau.pdf,
+  // Stand 02/2024; formulare/urlaubstabelle-galabau.pdf, Stand 09/2009).
+  // Alle Werte in Arbeitstagen bei 5-Tage-Woche. Index = Alter am 1. Januar:
+  // 0 = unter 16, 1 = 16, 2 = 17, 3 = 18 und älter. teil[alter][m - 1] =
+  // Anspruch bei m vollen Monaten (1–6) im Kalenderjahr, wie in den Tabellen
+  // gerundet (ab einem halben Tag auf). Werktage = 6-Tage-Woche.
+  var URLAUB_REGELN = {
+    gesetz: { name: "gesetzlicher Mindesturlaub", kurz: "Gesetz",
+      jahr: [25, 23, 21, 20], werktage: [30, 27, 25, 24],
+      teil: [[2, 4, 6, 8, 10, 13], [2, 4, 6, 8, 10, 11], [2, 4, 5, 7, 9, 11], [2, 3, 5, 7, 8, 10]],
+      grundlage: ["§ 19 JArbSchG (unter 16)", "§ 19 JArbSchG (unter 17)", "§ 19 JArbSchG (unter 18)", "§ 3 BUrlG (volljährig)"] },
+    erwerbsgartenbau: { name: "Tarif Erwerbsgartenbau Baden-Württemberg", kurz: "Tarif Erwerbsgartenbau",
+      jahr: [25, 23, 21, 24], werktage: [30, 27, 25, 28],
+      teil: [[2, 4, 6, 8, 10, 13], [2, 4, 6, 8, 10, 11], [2, 4, 5, 7, 9, 11], [2, 4, 6, 8, 10, 12]],
+      grundlage: "Manteltarifvertrag Erwerbsgartenbau Baden-Württemberg vom 22.07.1996; für Jugendliche gilt das höhere JArbSchG" },
+    galabau: { name: "Tarif Garten- und Landschaftsbau (GaLaBau)", kurz: "Tarif GaLaBau",
+      jahr: [30, 30, 30, 30], werktage: null,
+      teil: [[3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15]],
+      grundlage: "Tarifvertrag Garten-, Landschafts- und Sportplatzbau — 30 Arbeitstage für alle Altersstufen" }
+  };
+  // Welcher Tarif gilt, entscheidet beim Beruf Gärtner/in die Fachrichtung:
+  // Garten- und Landschaftsbau → GaLaBau, alle anderen → Erwerbsgartenbau
+  // (so auch die Vergütungs- und Urlaubstabellen der Regierungspräsidien).
+  function urlaubRegelFuer(fachrichtung) {
+    var f = norm(fachrichtung || "");
+    if (!f) return "gesetz";
+    if (/landschaftsbau|galabau/.test(f)) return "galabau";
+    if (/baumschul|friedhof|gemusebau|gemuesebau|obstbau|staude|zierpflanz|erwerbsgartenbau/.test(f)) return "erwerbsgartenbau";
+    return "gesetz";
+  }
+  function urlaubAlterIndex(alter) { return alter < 16 ? 0 : alter < 17 ? 1 : alter < 18 ? 2 : 3; }
+  // Anspruch im Kalenderjahr. monate = volle Monate des Ausbildungsverhältnisses
+  // im Kalenderjahr (12 = ganzes Jahr). Mehr als sechs Monate (Beginn vor dem
+  // 1. Juli bzw. Ende nach dem 30. Juni) → voller Jahresurlaub, sonst anteilig
+  // (§ 5 BUrlG und Tarif).
+  function urlaubsanspruch(alter, regelId, monate) {
+    var id = URLAUB_REGELN[regelId] ? regelId : "gesetz";
+    var R = URLAUB_REGELN[id], G = URLAUB_REGELN.gesetz;
+    var i = urlaubAlterIndex(alter), m = monate == null ? 12 : Math.max(0, Math.min(12, monate));
+    var voll = m > 6;
+    function wert(regel) { return voll ? regel.jahr[i] : (m < 1 ? 0 : regel.teil[i][m - 1]); }
+    return {
+      regel: id, name: R.name, kurz: R.kurz, monate: m, voll: voll,
+      arbeitstage: wert(R), jahr: R.jahr[i], werktage: voll && R.werktage ? R.werktage[i] : null,
+      gesetz: wert(G), gesetzJahr: G.jahr[i], gesetzWerktage: G.werktage[i],
+      grundlage: id === "gesetz" ? G.grundlage[i] : R.grundlage
+    };
+  }
   function urlaubNachAlter(alter) {
-    if (alter < 16) return { werktage: 30, arbeitstage: 25, grundlage: "§ 19 JArbSchG (unter 16)" };
-    if (alter < 17) return { werktage: 27, arbeitstage: 23, grundlage: "§ 19 JArbSchG (unter 17)" };
-    if (alter < 18) return { werktage: 25, arbeitstage: 21, grundlage: "§ 19 JArbSchG (unter 18)" };
-    return { werktage: 24, arbeitstage: 20, grundlage: "§ 3 BUrlG (volljährig)" };
+    var u = urlaubsanspruch(alter, "gesetz");
+    return { werktage: u.gesetzWerktage, arbeitstage: u.arbeitstage, grundlage: u.grundlage };
+  }
+  // Volle Monate des Ausbildungsverhältnisses im Kalenderjahr (0–12).
+  function volleMonateImJahr(beginnISO, endeISO, jahr) {
+    var von = new Date(jahr, 0, 1), bis = new Date(jahr, 11, 31);
+    if (beginnISO) { var b = new Date(beginnISO + "T00:00:00"); if (!isNaN(b) && b > von) von = b; }
+    if (endeISO) { var e = new Date(endeISO + "T00:00:00"); if (!isNaN(e) && e < bis) bis = e; }
+    if (bis < von) return 0;
+    var m = 0;
+    while (m < 12) {
+      var letzter = new Date(von.getFullYear(), von.getMonth() + m + 1, von.getDate());
+      letzter.setDate(letzter.getDate() - 1);
+      if (letzter > bis) break;
+      m++;
+    }
+    return m;
   }
   function teilzeitDauer(monate, prozent) {
     var rechnerisch = Math.ceil(monate * 100 / prozent);
@@ -13283,10 +13426,19 @@ window.PRUEFSTAND = {
     var jahr = new Date().getFullYear();
     var h = '<div class="rechner-form" data-rechner="' + esc(art) + '">';
     if (art === "urlaub") {
+      var gaertner = ((window.BERUFE || {}).berufe || []).filter(function (b) { return b.id === "gaertner"; })[0];
+      var fachrichtungen = (gaertner && gaertner.fachrichtungen) || [];
       h += '<div class="bw-field"><label for="ru-geb">Geburtsdatum</label><input type="date" id="ru-geb"></div>' +
         '<div class="bw-field"><label for="ru-jahr">Urlaubsjahr</label><select id="ru-jahr">' +
         [jahr - 1, jahr, jahr + 1].map(function (j) { return '<option' + (j === jahr ? " selected" : "") + ">" + j + "</option>"; }).join("") +
-        "</select></div>";
+        "</select></div>" +
+        '<div class="bw-field"><label for="ru-fr">Fachrichtung (Tarif)</label><select id="ru-fr">' +
+        '<option value="">Ohne Tarif oder anderer Beruf — Gesetz</option>' +
+        fachrichtungen.map(function (f) {
+          return '<option value="' + esc(f) + '">' + esc(f) + " — " + esc(URLAUB_REGELN[urlaubRegelFuer(f)].kurz) + "</option>";
+        }).join("") + "</select></div>" +
+        '<div class="bw-field"><label for="ru-beginn">Ausbildungsbeginn (optional)</label><input type="date" id="ru-beginn"></div>' +
+        '<div class="bw-field"><label for="ru-ende">Ausbildungsende (optional)</label><input type="date" id="ru-ende"></div>';
     } else if (art === "verguetung") {
       h += '<div class="bw-field"><label for="rv-beginn">Jahr des Ausbildungsbeginns</label><select id="rv-beginn">' +
         Object.keys(MIAV).map(function (j) { return '<option' + (String(jahr) === j ? " selected" : "") + ">" + j + "</option>"; }).join("") +
@@ -13365,15 +13517,35 @@ window.PRUEFSTAND = {
       var g = new Date(geb);
       var alter = stichtag.getFullYear() - g.getFullYear();
       if (new Date(stichtag.getFullYear(), g.getMonth(), g.getDate()) > stichtag) alter--;
-      var werktage, grundlage;
-      if (alter < 16) { werktage = 30; grundlage = "§ 19 JArbSchG (unter 16)"; }
-      else if (alter < 17) { werktage = 27; grundlage = "§ 19 JArbSchG (unter 17)"; }
-      else if (alter < 18) { werktage = 25; grundlage = "§ 19 JArbSchG (unter 18)"; }
-      else { werktage = 24; grundlage = "§ 3 BUrlG (volljährig)"; }
-      var arbeitstage = { 30: 25, 27: 23, 25: 21, 24: 20 }[werktage];
-      ziel.innerHTML = "<strong>" + werktage + " Werktage</strong> Mindesturlaub im Jahr " + jahrU +
-        " (Alter am 1. Januar: " + alter + ") — entspricht " + arbeitstage +
-        " Arbeitstagen in der 5-Tage-Woche (aufgerundet). Grundlage: " + esc(grundlage) + ". Tarifverträge geben oft mehr.";
+      var frU = wert("#ru-fr"), beginnU = wert("#ru-beginn"), endeU = wert("#ru-ende");
+      var regelU = urlaubRegelFuer(frU);
+      var monateU = volleMonateImJahr(beginnU, endeU, jahrU);
+      if (monateU === 0) {
+        ziel.textContent = "Im Jahr " + jahrU + " besteht nach Beginn und Ende kein voller Monat Ausbildung — kein Urlaubsanspruch in diesem Jahr.";
+        return;
+      }
+      var u = urlaubsanspruch(alter, regelU, monateU);
+      var saetze = ["<strong>" + u.arbeitstage + " Arbeitstage</strong> Urlaub im Jahr " + jahrU + " (5-Tage-Woche" +
+        (u.werktage ? "; " + u.werktage + " Werktage in der 6-Tage-Woche" : "") + ") — " + esc(u.name) +
+        (frU ? ", Fachrichtung " + esc(frU) : "") + ". Alter am 1. Januar: " + alter + "."];
+      if (!u.voll) {
+        saetze.push("Anteilig: " + monateU + " volle" + (monateU === 1 ? "r Monat" : " Monate") + " im Kalenderjahr — je vollem Monat ein Zwölftel von " +
+          u.jahr + " Arbeitstagen, ab einem halben Tag aufgerundet. Den vollen Jahresurlaub gibt es erst bei mehr als 6 Monaten im Kalenderjahr.");
+      } else if (monateU < 12) {
+        saetze.push("Mehr als 6 Monate im Kalenderjahr (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni) — voller Jahresurlaub.");
+      }
+      if (regelU === "gesetz") {
+        saetze.push("Grundlage: " + esc(u.grundlage) + ". Im Gartenbau gilt je nach Fachrichtung oft mehr — Fachrichtung wählen.");
+      } else {
+        saetze.push("Gesetzliches Minimum zum Vergleich: " + u.gesetz + " Arbeitstage. Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag).");
+      }
+      if (regelU === "galabau" && endeU && endeU.slice(0, 4) === String(jahrU) && u.voll) {
+        saetze.push("Endet die Ausbildung durch eigenes Verschulden, fristlose Kündigung oder vorzeitige Lösung, gilt nach dem 30. Juni nur der gesetzliche Mindesturlaub (" + u.gesetzJahr + " Arbeitstage).");
+      }
+      if (regelU === "galabau" && beginnU && beginnU.slice(0, 4) === String(jahrU)) {
+        saetze.push("Im Eintrittsjahr nur, soweit nicht schon ein früherer Arbeitgeber für dieses Jahr Urlaub gewährt hat.");
+      }
+      ziel.innerHTML = saetze.join(" ");
     } else if (art === "verguetung") {
       var beginn = wert("#rv-beginn"), aj = parseInt(wert("#rv-jahr"), 10);
       var reihe = MIAV[beginn];
@@ -14422,7 +14594,8 @@ window.PRUEFSTAND = {
     gesetzArtikel: function (schl, nr) { return GESETZ_ARTIKEL[schl + ":" + nr] || []; },
     paletteOeffnen: paletteOeffnen, rendern: rendern,
     // Rechenkerne für den Assistenten (K1)
-    miavWert: miavWert, urlaubNachAlter: urlaubNachAlter,
+    miavWert: miavWert, urlaubNachAlter: urlaubNachAlter, urlaubsanspruch: urlaubsanspruch,
+    urlaubRegelFuer: urlaubRegelFuer, volleMonateImJahr: volleMonateImJahr, URLAUB_REGELN: URLAUB_REGELN,
     teilzeitDauer: teilzeitDauer, probezeitEnde: probezeitEnde, euro: euro,
     miavJahre: function () { return Object.keys(MIAV).map(Number); }
   };
@@ -14708,21 +14881,58 @@ window.MODULE = [
   function zahlAus(re, s) { var m = s.match(re); return m ? parseInt(m[1], 10) : null; }
   function rechnerAntwort(roh, nq) {
     var A = window.AzubiApp;
-    // Urlaub nach Alter — "wie viel urlaub mit 16", Folgefrage "und mit 17?"
+    // Urlaub nach Alter und Tarif — "wie viel urlaub mit 16", "urlaub im
+    // galabau", Folgefragen "und mit 17?" bzw. "und im gemüsebau?"
     var alter = zahlAus(/\bmit (\d{1,2})\b/, nq);
     if (alter === null) alter = zahlAus(/\b(\d{1,2}) jahre/, nq);
     if (alter === null) alter = zahlAus(/\bbin (\d{1,2})\b/, nq);
-    var themaUrlaub = /(urlaub|ferien)/.test(nq) || (kontext && kontext.rechner === "urlaub");
-    if (themaUrlaub && alter !== null && alter >= 13 && alter <= 70) {
-      var u = A.urlaubNachAlter(alter);
-      return {
-        html: "<p>Mit <strong>" + alter + " Jahren</strong> (maßgeblich ist das Alter am 1. Januar des Urlaubsjahres) sind es mindestens <strong>" +
+    var regel = /(galabau|landschaftsbau)/.test(nq) ? "galabau"
+      : /(erwerbsgartenbau|baumschul|friedhof|gemusebau|gemuesebau|obstbau|staude|zierpflanz)/.test(nq) ? "erwerbsgartenbau" : null;
+    var imUrlaubsGespraech = kontext && kontext.rechner === "urlaub";
+    var themaUrlaub = /(urlaub|ferien)/.test(nq) || imUrlaubsGespraech;
+    // Nur kurze Folgefragen („und mit 17?“, „und im GaLaBau?“) übernehmen
+    // Alter bzw. Fachrichtung aus der vorigen Antwort — eine neue, vollständige
+    // Frage zum Urlaub beginnt von vorn.
+    var folgefrage = imUrlaubsGespraech && !/(urlaub|ferien)/.test(nq);
+    if (folgefrage && alter === null && regel) alter = kontext.alter;
+    if (folgefrage && regel === null && alter !== null) regel = kontext.regel || null;
+    if (alter !== null && (alter < 13 || alter > 70)) alter = null;
+    // Nur Mengenfragen rechnen — „Urlaub in der Berufsschulzeit im GaLaBau?“
+    // gehört zur Wissenssuche, nicht zum Rechner.
+    var mengenfrage = /(wie ?viel|wie viele|anspruch|urlaubstag|tage|zusteh|bekomm|hab|steht)/.test(nq);
+    if (themaUrlaub && (alter !== null || (regel && (mengenfrage || folgefrage)))) {
+      var quellenU = [{ text: "Artikel: Urlaub in der Ausbildung", ziel: "#/artikel/urlaub" },
+                      { text: "Urlaub nach Tarif (Nachschlag)", ziel: "#/nachschlag?karte=urlaub-tarif" },
+                      { text: "Urlaubsrechner öffnen", ziel: "#/nachschlag?karte=rechner-urlaub" }];
+      var teilsatz = "Bist du im Kalenderjahr mehr als 6 Monate in der Ausbildung (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni), " +
+        "gibt es den vollen Urlaub; sonst ein Zwölftel je vollem Monat.";
+      var html;
+      if (regel && alter !== null) {
+        var t = A.urlaubsanspruch(alter, regel);
+        html = "<p>Im <strong>" + A.esc(t.kurz) + "</strong> sind es mit " + alter + " Jahren (Alter am 1. Januar) <strong>" + t.arbeitstage +
+          " Arbeitstage</strong> Urlaub im Jahr (5-Tage-Woche)" + (regel === "galabau" ? " — wie für alle Altersstufen" : "") +
+          ". Gesetzlich wären es " + t.gesetzJahr + " Arbeitstage. " + teilsatz + "</p>";
+      } else if (regel) {
+        html = regel === "galabau"
+          ? "<p>Im <strong>Garten- und Landschaftsbau</strong> gilt der Tarif GaLaBau: <strong>30 Arbeitstage</strong> Urlaub im Jahr für alle Azubis, unabhängig vom Alter. " + teilsatz + "</p>"
+          : "<p>In den Fachrichtungen des <strong>Erwerbsgartenbaus</strong> (Baumschule, Friedhofsgärtnerei, Gemüsebau, Obstbau, Staudengärtnerei, Zierpflanzenbau) gilt der Tarif Erwerbsgartenbau BW: " +
+            "ab 18 Jahren <strong>24 Arbeitstage</strong>, für Jugendliche nach JArbSchG 25 (unter 16), 23 (16) bzw. 21 (17) Arbeitstage — Alter am 1. Januar. " + teilsatz + "</p>";
+        html += "<p class=\"bw-klein\">Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag); sonst der gesetzliche Mindesturlaub.</p>";
+      } else {
+        var u = A.urlaubNachAlter(alter);
+        html = "<p>Mit <strong>" + alter + " Jahren</strong> (maßgeblich ist das Alter am 1. Januar des Urlaubsjahres) sind es mindestens <strong>" +
           u.werktage + " Werktage</strong> Urlaub — das entspricht " + u.arbeitstage + " Arbeitstagen in der 5-Tage-Woche. Grundlage: " +
-          A.fmtInline(u.grundlage) + ". Tarifverträge geben oft mehr.</p>",
-        quellen: [{ text: "Artikel: Urlaub in der Ausbildung", ziel: "#/artikel/urlaub" },
-                  { text: "Urlaubsrechner öffnen", ziel: "#/nachschlag?karte=rechner-urlaub" }],
-        folgefragen: ["Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?", "Was passiert mit meinem Urlaub, wenn ich im Urlaub krank werde?"],
-        rechner: "urlaub", artikelId: "urlaub", titel: "Urlaub in der Ausbildung"
+          A.fmtInline(u.grundlage) + ".</p>" +
+          "<p>Im Gartenbau gilt je nach Fachrichtung mehr: <strong>Tarif GaLaBau 30 Arbeitstage</strong> für alle, Tarif Erwerbsgartenbau " +
+          A.urlaubsanspruch(alter, "erwerbsgartenbau").arbeitstage + " Arbeitstage in deinem Alter.</p>";
+      }
+      return {
+        html: html, quellen: quellenU,
+        folgefragen: regel
+          ? ["Bekomme ich im ersten Ausbildungsjahr schon vollen Urlaub?", "Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?"]
+          : ["Wie viel Urlaub habe ich im Garten- und Landschaftsbau?", "Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?"],
+        rechner: "urlaub", artikelId: "urlaub", titel: "Urlaub in der Ausbildung",
+        urlaub: { alter: alter, regel: regel }
       };
     }
     // Mindestvergütung — "mindestvergütung 2. lehrjahr (beginn 2025)"
@@ -15284,7 +15494,8 @@ window.MODULE = [
       /(^|\s)(wie|was|wer|wann|wo|warum|darf|durfen|muss|mussen|kann|konnen|gilt|ist|sind|mit|bei|beim|fur|ohne|auch)(\s|$)/.test(nq);
   }
   function kontextSetzen(a) {
-    kontext = { artikelId: a.artikelId || null, titel: a.titel || "", stichworte: a.stichworte || "", rechner: a.rechner || null };
+    kontext = { artikelId: a.artikelId || null, titel: a.titel || "", stichworte: a.stichworte || "", rechner: a.rechner || null,
+      alter: a.urlaub ? a.urlaub.alter : null, regel: a.urlaub ? a.urlaub.regel : null };
   }
 
   /* ---------------- Antwortsynthese -------------------------------- */

@@ -56,7 +56,7 @@
             { t: "Ausbildungsdauer, Anrechnung oder Verkürzung plausibel und belegt" },
             { t: "Probezeit zwischen 1 und 4 Monaten (§ 20 BBiG)" },
             { t: "Vergütung mindestens Mindestvergütung bzw. Tarif (80-%-Regel beachten)", h: "Werte: Schnellnachschlag → Mindestausbildungsvergütung." },
-            { t: "Urlaub mindestens gesetzlich nach Alter (JArbSchG/BUrlG)", h: "Werte: Schnellnachschlag → Urlaubsanspruch nach Alter." },
+            { t: "Urlaub nach Gesetz bzw. Tarif der Fachrichtung eingetragen", h: "GaLaBau 30 Arbeitstage für alle; Erwerbsgartenbau ab 18 Jahren 24, Jugendliche nach JArbSchG; im Eintrittsjahr anteilig, wenn die Ausbildung am 1. Juli oder später beginnt. Werte: Nachschlag → Urlaub nach Tarif bzw. Urlaubsrechner." },
             { t: "Arbeitszeitregelung zulässig (JArbSchG bzw. ArbZG)" }
           ] },
           { t: "Abschluss", punkte: [

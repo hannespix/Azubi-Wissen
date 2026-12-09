@@ -467,6 +467,8 @@ main > .nachschlag-karte, .chat__verlauf > .blase {
 .fach-raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--bw-space-2); margin: var(--bw-space-2) 0; }
 .fach-karte { border: 1px solid var(--bw-grau-200); background: var(--bw-weiss); padding: var(--bw-space-2) var(--bw-space-3); display: grid; gap: 0.4rem; align-content: start; }
 .fach-karte h3 { margin: 0; font-size: var(--bw-fs-body); }
+/* Zwischentitel, wenn eine Nachschlagekarte mehrere Tabellen hat (S53). */
+.karten-tabelle-titel { margin: var(--bw-space-3) 0 var(--bw-space-1); font-size: var(--bw-fs-body); }
 .fach-karte p { margin: 0; font-size: var(--bw-fs-klein); color: var(--bw-text-leise); }
 .fach-karte .chip { justify-self: start; }
 
