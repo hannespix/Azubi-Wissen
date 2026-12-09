@@ -5,7 +5,7 @@
   "use strict";
 
   window.GLOSSAR = {
-    stand: "21.10.2026",
+    stand: "09.12.2026",
     begriffe: [
       { id: "aevo", b: "AEVO (Ausbilder-Eignungsverordnung)",
         k: "Regelt die berufs- und arbeitspädagogische Eignung der Ausbilder/innen („Ausbilderschein“). Im Gartenbau ist sie in der Meisterprüfung enthalten; andere Qualifikationen weisen sie gesondert nach.",
@@ -122,6 +122,9 @@
       { id: "werktag", b: "Werktag vs. Arbeitstag",
         k: "Das Urlaubsrecht rechnet in Werktagen (Montag–Samstag): 24 Werktage = 4 Wochen = 20 Arbeitstage in der 5-Tage-Woche. Tarifverträge rechnen oft direkt in Arbeitstagen.",
         stichworte: ["urlaub"], artikel: ["urlaub"] },
+      { id: "teilurlaub", b: "Teilurlaub (anteiliger Urlaub)",
+        k: "Liegen höchstens sechs volle Monate der Ausbildung im Kalenderjahr — Beginn am 1. Juli oder später bzw. Ende bis zum 30. Juni —, gibt es ein Zwölftel des Jahresurlaubs je vollem Monat; Bruchteile ab einem halben Tag werden aufgerundet (§ 5 BUrlG). Bei mehr als sechs Monaten steht der volle Jahresurlaub zu. Die Tarife im Gartenbau rechnen ebenso.",
+        stichworte: ["urlaub", "anteilig", "eintrittsjahr", "austrittsjahr", "zwolftel"], artikel: ["urlaub"] },
       { id: "zustaendige-stelle", b: "Zuständige Stelle",
         k: "Für die grünen Berufe in Südbaden: das Regierungspräsidium Freiburg — führt das Verzeichnis, überwacht und berät, organisiert Prüfungen und erlässt Regelungen (§§ 71 ff. BBiG).",
         stichworte: ["rp", "kammer"], artikel: ["zustaendige-stelle"] },

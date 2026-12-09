@@ -37,8 +37,33 @@
             ["18 und älter", "24 Werktage", "20 Arbeitstage", "§ 3 BUrlG"]
           ]
         },
-        fussnote: "Gilt für alle grünen Berufe. Tarifverträge der jeweiligen Sparte geben häufig mehr und rechnen direkt in Arbeitstagen. Urlaub möglichst in die Berufsschulferien legen; für Berufsschultage im Urlaub gibt es Ersatz.",
+        fussnote: "Gesetzlicher Mindesturlaub für alle grünen Berufe. Tarifverträge geben häufig mehr und rechnen direkt in Arbeitstagen — für Gärtner/innen je Fachrichtung in der Karte „Urlaub nach Tarif“. Urlaub möglichst in die Berufsschulferien legen; für Berufsschultage im Urlaub gibt es Ersatz.",
         recht: "§ 19 JArbSchG · § 3 BUrlG", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
+
+      { id: "urlaub-tarif", titel: "Urlaub nach Tarif — Gärtner/in je Fachrichtung",
+        kurz: "Welcher Tarif gilt, entscheidet die Fachrichtung: **Garten- und Landschaftsbau** → Tarif GaLaBau, alle anderen Fachrichtungen → Tarif Erwerbsgartenbau Baden-Württemberg. Angaben in Arbeitstagen (5-Tage-Woche), Alter am 1. Januar.",
+        stichworte: ["urlaub", "tarif", "tarifvertrag", "galabau", "garten- und landschaftsbau", "erwerbsgartenbau", "baumschule", "friedhofsgaertnerei", "gemuesebau", "obstbau", "staudengaertnerei", "zierpflanzenbau", "teilurlaub", "anteilig", "eintrittsjahr", "austrittsjahr", "30 tage", "urlaubstabelle"],
+        tabellen: [
+          { spalten: ["Alter am 1. Januar", "Gesetz (ohne Tarif)", "Tarif Erwerbsgartenbau", "Tarif GaLaBau"],
+            zeilen: [
+              ["unter 16", "25", "25", "**30**"],
+              ["16", "23", "23", "**30**"],
+              ["17", "21", "21", "**30**"],
+              ["18 und älter", "20", "24", "**30**"]
+            ] },
+          { titel: "Eintritts- und Austrittsjahr: höchstens 6 volle Monate im Kalenderjahr",
+            spalten: ["Volle Monate im Kalenderjahr", "Erwerbsgartenbau: unter 16 · 16 · 17 · ab 18", "GaLaBau (alle)", "Gesetz ab 18"],
+            zeilen: [
+              ["1", "2 · 2 · 2 · 2", "3", "2"],
+              ["2", "4 · 4 · 4 · 4", "5", "3"],
+              ["3", "6 · 6 · 5 · 6", "8", "5"],
+              ["4", "8 · 8 · 7 · 8", "10", "7"],
+              ["5", "10 · 10 · 9 · 10", "13", "8"],
+              ["6", "13 · 11 · 11 · 12", "15", "10"]
+            ] }
+        ],
+        fussnote: "**Mehr als 6 Monate im Kalenderjahr** (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni) → **voller Jahresurlaub**, auch im Eintritts- und Austrittsjahr. Sonst ein Zwölftel je vollem Monat, ab einem halben Tag aufgerundet (§ 5 BUrlG). **GaLaBau:** 30 Arbeitstage für alle Altersstufen; im Eintrittsjahr nur, soweit nicht schon ein früherer Arbeitgeber Urlaub gewährt hat; endet die Ausbildung durch eigenes Verschulden, fristlose Kündigung oder vorzeitige Lösung nach dem 30. Juni, gilt nur der gesetzliche Mindesturlaub. **Erwerbsgartenbau** in der 6-Tage-Woche: 30 · 27 · 25 · 28 Werktage. Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag); sonst das Gesetz. Quelle: Urlaubstabellen der Regierungspräsidien.",
+        recht: "§ 19 JArbSchG · §§ 3–5 BUrlG · Tarifverträge Erwerbsgartenbau BW und GaLaBau", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
 
       { id: "fristen", titel: "Probezeit, Kündigung & wichtige Fristen",
         kurz: "Die wichtigsten Fristen im Ausbildungsverhältnis auf einen Blick.",
@@ -78,10 +103,10 @@
         recht: "§§ 8–16 JArbSchG · §§ 3–5 ArbZG · § 15 BBiG", artikel: ["arbeitszeit-jugendliche", "arbeitszeit-erwachsene", "ueberstunden"], quellen: [] },
 
       /* ---- Interaktive Rechner (R4) — Logik in app.js ---- */
-      { id: "rechner-urlaub", rechner: "urlaub", titel: "Urlaubsrechner — Anspruch nach Alter",
-        kurz: "Geburtsdatum eingeben, Anspruch ablesen: Werktage nach JArbSchG/BUrlG und Arbeitstage bei 5-Tage-Woche. Es zählt das Alter am 1. Januar des Urlaubsjahres.",
-        stichworte: ["urlaubsrechner", "rechner", "urlaub berechnen", "urlaubstage", "alter"],
-        recht: "§ 19 JArbSchG · § 3 BUrlG", artikel: ["urlaub"], quellen: [] },
+      { id: "rechner-urlaub", rechner: "urlaub", titel: "Urlaubsrechner — nach Alter, Fachrichtung und Tarif",
+        kurz: "Geburtsdatum und Fachrichtung wählen, Anspruch ablesen — nach Gesetz, Tarif Erwerbsgartenbau oder Tarif GaLaBau, in Arbeitstagen (5-Tage-Woche). Mit Ausbildungsbeginn bzw. -ende rechnet er den anteiligen Urlaub im Eintritts- und Austrittsjahr. Es zählt das Alter am 1. Januar des Urlaubsjahres.",
+        stichworte: ["urlaubsrechner", "rechner", "urlaub berechnen", "urlaubstage", "alter", "tarif", "galabau", "erwerbsgartenbau", "fachrichtung", "teilurlaub", "anteilig"],
+        recht: "§ 19 JArbSchG · §§ 3–5 BUrlG · Tarif", artikel: ["urlaub"], quellen: ["urlaub-erwerbsgartenbau", "urlaub-galabau"] },
       { id: "rechner-verguetung", rechner: "verguetung", titel: "Vergütungsrechner — Mindestvergütung",
         kurz: "Beginnjahr und Ausbildungsjahr wählen — die gesetzliche Mindestvergütung erscheint sofort. Tarifverträge liegen meist darüber.",
         stichworte: ["vergütungsrechner", "rechner", "verguetung berechnen", "mindestverguetung", "gehalt"],

@@ -1543,7 +1543,9 @@
     if (!N) return;
     N.karten.forEach(function (k) {
       var inhalt = "";
-      if (k.tabelle) inhalt += k.tabelle.spalten.join(" ") + " " + k.tabelle.zeilen.map(function (z) { return z.join(" "); }).join(" ");
+      (k.tabellen || (k.tabelle ? [k.tabelle] : [])).forEach(function (t) {
+        inhalt += (t.titel || "") + " " + t.spalten.join(" ") + " " + t.zeilen.map(function (z) { return z.join(" "); }).join(" ");
+      });
       if (k.liste) inhalt += k.liste.map(function (e) { return e.t + " " + e.text; }).join(" ");
       NINDEX.push({
         karte: k,
@@ -2878,15 +2880,16 @@
       if (k.kurz) h += '<p class="bw-klein">' + fmtInline(k.kurz) + "</p>";
       if (k.rechner) h += rechnerHtml(k.rechner);
       if (k.jahreskreis) h += jahreskreisHtml(k.jahreskreis);
-      if (k.tabelle) {
+      (k.tabellen || (k.tabelle ? [k.tabelle] : [])).forEach(function (t) {
+        if (t.titel) h += '<h3 class="karten-tabelle-titel">' + esc(t.titel) + "</h3>";
         h += '<div class="tabellen-rahmen"><table class="bw-table"><thead><tr>' +
-          k.tabelle.spalten.map(function (s) { return "<th scope=\"col\">" + esc(s) + "</th>"; }).join("") +
+          t.spalten.map(function (s) { return "<th scope=\"col\">" + esc(s) + "</th>"; }).join("") +
           "</tr></thead><tbody>" +
-          k.tabelle.zeilen.map(function (z, i) {
-            return '<tr' + (k.tabelle.markiereZeile === i ? ' class="zeile--aktuell"' : "") + ">" +
+          t.zeilen.map(function (z, i) {
+            return '<tr' + (t.markiereZeile === i ? ' class="zeile--aktuell"' : "") + ">" +
               z.map(function (zelle, s) { return s === 0 ? '<th scope="row">' + esc(zelle) + "</th>" : "<td>" + fmtInline(zelle) + "</td>"; }).join("") + "</tr>";
           }).join("") + "</tbody></table></div>";
-      }
+      });
       if (k.liste) {
         h += '<div class="fach-raster">' + k.liste.map(function (e) {
           var link = "";
@@ -2941,11 +2944,73 @@
     if (!reihe || ausbildungsjahr < 1 || ausbildungsjahr > 4) return null;
     return reihe[ausbildungsjahr - 1];
   }
+  // Urlaub nach Gesetz und Tarif (S53). Tarifwerte aus den Urlaubstabellen
+  // der Regierungspräsidien (formulare/urlaubstabelle-erwerbsgartenbau.pdf,
+  // Stand 02/2024; formulare/urlaubstabelle-galabau.pdf, Stand 09/2009).
+  // Alle Werte in Arbeitstagen bei 5-Tage-Woche. Index = Alter am 1. Januar:
+  // 0 = unter 16, 1 = 16, 2 = 17, 3 = 18 und älter. teil[alter][m - 1] =
+  // Anspruch bei m vollen Monaten (1–6) im Kalenderjahr, wie in den Tabellen
+  // gerundet (ab einem halben Tag auf). Werktage = 6-Tage-Woche.
+  var URLAUB_REGELN = {
+    gesetz: { name: "gesetzlicher Mindesturlaub", kurz: "Gesetz",
+      jahr: [25, 23, 21, 20], werktage: [30, 27, 25, 24],
+      teil: [[2, 4, 6, 8, 10, 13], [2, 4, 6, 8, 10, 11], [2, 4, 5, 7, 9, 11], [2, 3, 5, 7, 8, 10]],
+      grundlage: ["§ 19 JArbSchG (unter 16)", "§ 19 JArbSchG (unter 17)", "§ 19 JArbSchG (unter 18)", "§ 3 BUrlG (volljährig)"] },
+    erwerbsgartenbau: { name: "Tarif Erwerbsgartenbau Baden-Württemberg", kurz: "Tarif Erwerbsgartenbau",
+      jahr: [25, 23, 21, 24], werktage: [30, 27, 25, 28],
+      teil: [[2, 4, 6, 8, 10, 13], [2, 4, 6, 8, 10, 11], [2, 4, 5, 7, 9, 11], [2, 4, 6, 8, 10, 12]],
+      grundlage: "Manteltarifvertrag Erwerbsgartenbau Baden-Württemberg vom 22.07.1996; für Jugendliche gilt das höhere JArbSchG" },
+    galabau: { name: "Tarif Garten- und Landschaftsbau (GaLaBau)", kurz: "Tarif GaLaBau",
+      jahr: [30, 30, 30, 30], werktage: null,
+      teil: [[3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15], [3, 5, 8, 10, 13, 15]],
+      grundlage: "Tarifvertrag Garten-, Landschafts- und Sportplatzbau — 30 Arbeitstage für alle Altersstufen" }
+  };
+  // Welcher Tarif gilt, entscheidet beim Beruf Gärtner/in die Fachrichtung:
+  // Garten- und Landschaftsbau → GaLaBau, alle anderen → Erwerbsgartenbau
+  // (so auch die Vergütungs- und Urlaubstabellen der Regierungspräsidien).
+  function urlaubRegelFuer(fachrichtung) {
+    var f = norm(fachrichtung || "");
+    if (!f) return "gesetz";
+    if (/landschaftsbau|galabau/.test(f)) return "galabau";
+    if (/baumschul|friedhof|gemusebau|gemuesebau|obstbau|staude|zierpflanz|erwerbsgartenbau/.test(f)) return "erwerbsgartenbau";
+    return "gesetz";
+  }
+  function urlaubAlterIndex(alter) { return alter < 16 ? 0 : alter < 17 ? 1 : alter < 18 ? 2 : 3; }
+  // Anspruch im Kalenderjahr. monate = volle Monate des Ausbildungsverhältnisses
+  // im Kalenderjahr (12 = ganzes Jahr). Mehr als sechs Monate (Beginn vor dem
+  // 1. Juli bzw. Ende nach dem 30. Juni) → voller Jahresurlaub, sonst anteilig
+  // (§ 5 BUrlG und Tarif).
+  function urlaubsanspruch(alter, regelId, monate) {
+    var id = URLAUB_REGELN[regelId] ? regelId : "gesetz";
+    var R = URLAUB_REGELN[id], G = URLAUB_REGELN.gesetz;
+    var i = urlaubAlterIndex(alter), m = monate == null ? 12 : Math.max(0, Math.min(12, monate));
+    var voll = m > 6;
+    function wert(regel) { return voll ? regel.jahr[i] : (m < 1 ? 0 : regel.teil[i][m - 1]); }
+    return {
+      regel: id, name: R.name, kurz: R.kurz, monate: m, voll: voll,
+      arbeitstage: wert(R), jahr: R.jahr[i], werktage: voll && R.werktage ? R.werktage[i] : null,
+      gesetz: wert(G), gesetzJahr: G.jahr[i], gesetzWerktage: G.werktage[i],
+      grundlage: id === "gesetz" ? G.grundlage[i] : R.grundlage
+    };
+  }
   function urlaubNachAlter(alter) {
-    if (alter < 16) return { werktage: 30, arbeitstage: 25, grundlage: "§ 19 JArbSchG (unter 16)" };
-    if (alter < 17) return { werktage: 27, arbeitstage: 23, grundlage: "§ 19 JArbSchG (unter 17)" };
-    if (alter < 18) return { werktage: 25, arbeitstage: 21, grundlage: "§ 19 JArbSchG (unter 18)" };
-    return { werktage: 24, arbeitstage: 20, grundlage: "§ 3 BUrlG (volljährig)" };
+    var u = urlaubsanspruch(alter, "gesetz");
+    return { werktage: u.gesetzWerktage, arbeitstage: u.arbeitstage, grundlage: u.grundlage };
+  }
+  // Volle Monate des Ausbildungsverhältnisses im Kalenderjahr (0–12).
+  function volleMonateImJahr(beginnISO, endeISO, jahr) {
+    var von = new Date(jahr, 0, 1), bis = new Date(jahr, 11, 31);
+    if (beginnISO) { var b = new Date(beginnISO + "T00:00:00"); if (!isNaN(b) && b > von) von = b; }
+    if (endeISO) { var e = new Date(endeISO + "T00:00:00"); if (!isNaN(e) && e < bis) bis = e; }
+    if (bis < von) return 0;
+    var m = 0;
+    while (m < 12) {
+      var letzter = new Date(von.getFullYear(), von.getMonth() + m + 1, von.getDate());
+      letzter.setDate(letzter.getDate() - 1);
+      if (letzter > bis) break;
+      m++;
+    }
+    return m;
   }
   function teilzeitDauer(monate, prozent) {
     var rechnerisch = Math.ceil(monate * 100 / prozent);
@@ -2963,10 +3028,19 @@
     var jahr = new Date().getFullYear();
     var h = '<div class="rechner-form" data-rechner="' + esc(art) + '">';
     if (art === "urlaub") {
+      var gaertner = ((window.BERUFE || {}).berufe || []).filter(function (b) { return b.id === "gaertner"; })[0];
+      var fachrichtungen = (gaertner && gaertner.fachrichtungen) || [];
       h += '<div class="bw-field"><label for="ru-geb">Geburtsdatum</label><input type="date" id="ru-geb"></div>' +
         '<div class="bw-field"><label for="ru-jahr">Urlaubsjahr</label><select id="ru-jahr">' +
         [jahr - 1, jahr, jahr + 1].map(function (j) { return '<option' + (j === jahr ? " selected" : "") + ">" + j + "</option>"; }).join("") +
-        "</select></div>";
+        "</select></div>" +
+        '<div class="bw-field"><label for="ru-fr">Fachrichtung (Tarif)</label><select id="ru-fr">' +
+        '<option value="">Ohne Tarif oder anderer Beruf — Gesetz</option>' +
+        fachrichtungen.map(function (f) {
+          return '<option value="' + esc(f) + '">' + esc(f) + " — " + esc(URLAUB_REGELN[urlaubRegelFuer(f)].kurz) + "</option>";
+        }).join("") + "</select></div>" +
+        '<div class="bw-field"><label for="ru-beginn">Ausbildungsbeginn (optional)</label><input type="date" id="ru-beginn"></div>' +
+        '<div class="bw-field"><label for="ru-ende">Ausbildungsende (optional)</label><input type="date" id="ru-ende"></div>';
     } else if (art === "verguetung") {
       h += '<div class="bw-field"><label for="rv-beginn">Jahr des Ausbildungsbeginns</label><select id="rv-beginn">' +
         Object.keys(MIAV).map(function (j) { return '<option' + (String(jahr) === j ? " selected" : "") + ">" + j + "</option>"; }).join("") +
@@ -3045,15 +3119,35 @@
       var g = new Date(geb);
       var alter = stichtag.getFullYear() - g.getFullYear();
       if (new Date(stichtag.getFullYear(), g.getMonth(), g.getDate()) > stichtag) alter--;
-      var werktage, grundlage;
-      if (alter < 16) { werktage = 30; grundlage = "§ 19 JArbSchG (unter 16)"; }
-      else if (alter < 17) { werktage = 27; grundlage = "§ 19 JArbSchG (unter 17)"; }
-      else if (alter < 18) { werktage = 25; grundlage = "§ 19 JArbSchG (unter 18)"; }
-      else { werktage = 24; grundlage = "§ 3 BUrlG (volljährig)"; }
-      var arbeitstage = { 30: 25, 27: 23, 25: 21, 24: 20 }[werktage];
-      ziel.innerHTML = "<strong>" + werktage + " Werktage</strong> Mindesturlaub im Jahr " + jahrU +
-        " (Alter am 1. Januar: " + alter + ") — entspricht " + arbeitstage +
-        " Arbeitstagen in der 5-Tage-Woche (aufgerundet). Grundlage: " + esc(grundlage) + ". Tarifverträge geben oft mehr.";
+      var frU = wert("#ru-fr"), beginnU = wert("#ru-beginn"), endeU = wert("#ru-ende");
+      var regelU = urlaubRegelFuer(frU);
+      var monateU = volleMonateImJahr(beginnU, endeU, jahrU);
+      if (monateU === 0) {
+        ziel.textContent = "Im Jahr " + jahrU + " besteht nach Beginn und Ende kein voller Monat Ausbildung — kein Urlaubsanspruch in diesem Jahr.";
+        return;
+      }
+      var u = urlaubsanspruch(alter, regelU, monateU);
+      var saetze = ["<strong>" + u.arbeitstage + " Arbeitstage</strong> Urlaub im Jahr " + jahrU + " (5-Tage-Woche" +
+        (u.werktage ? "; " + u.werktage + " Werktage in der 6-Tage-Woche" : "") + ") — " + esc(u.name) +
+        (frU ? ", Fachrichtung " + esc(frU) : "") + ". Alter am 1. Januar: " + alter + "."];
+      if (!u.voll) {
+        saetze.push("Anteilig: " + monateU + " volle" + (monateU === 1 ? "r Monat" : " Monate") + " im Kalenderjahr — je vollem Monat ein Zwölftel von " +
+          u.jahr + " Arbeitstagen, ab einem halben Tag aufgerundet. Den vollen Jahresurlaub gibt es erst bei mehr als 6 Monaten im Kalenderjahr.");
+      } else if (monateU < 12) {
+        saetze.push("Mehr als 6 Monate im Kalenderjahr (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni) — voller Jahresurlaub.");
+      }
+      if (regelU === "gesetz") {
+        saetze.push("Grundlage: " + esc(u.grundlage) + ". Im Gartenbau gilt je nach Fachrichtung oft mehr — Fachrichtung wählen.");
+      } else {
+        saetze.push("Gesetzliches Minimum zum Vergleich: " + u.gesetz + " Arbeitstage. Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag).");
+      }
+      if (regelU === "galabau" && endeU && endeU.slice(0, 4) === String(jahrU) && u.voll) {
+        saetze.push("Endet die Ausbildung durch eigenes Verschulden, fristlose Kündigung oder vorzeitige Lösung, gilt nach dem 30. Juni nur der gesetzliche Mindesturlaub (" + u.gesetzJahr + " Arbeitstage).");
+      }
+      if (regelU === "galabau" && beginnU && beginnU.slice(0, 4) === String(jahrU)) {
+        saetze.push("Im Eintrittsjahr nur, soweit nicht schon ein früherer Arbeitgeber für dieses Jahr Urlaub gewährt hat.");
+      }
+      ziel.innerHTML = saetze.join(" ");
     } else if (art === "verguetung") {
       var beginn = wert("#rv-beginn"), aj = parseInt(wert("#rv-jahr"), 10);
       var reihe = MIAV[beginn];
@@ -4102,7 +4196,8 @@
     gesetzArtikel: function (schl, nr) { return GESETZ_ARTIKEL[schl + ":" + nr] || []; },
     paletteOeffnen: paletteOeffnen, rendern: rendern,
     // Rechenkerne für den Assistenten (K1)
-    miavWert: miavWert, urlaubNachAlter: urlaubNachAlter,
+    miavWert: miavWert, urlaubNachAlter: urlaubNachAlter, urlaubsanspruch: urlaubsanspruch,
+    urlaubRegelFuer: urlaubRegelFuer, volleMonateImJahr: volleMonateImJahr, URLAUB_REGELN: URLAUB_REGELN,
     teilzeitDauer: teilzeitDauer, probezeitEnde: probezeitEnde, euro: euro,
     miavJahre: function () { return Object.keys(MIAV).map(Number); }
   };

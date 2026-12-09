@@ -56,21 +56,58 @@
   function zahlAus(re, s) { var m = s.match(re); return m ? parseInt(m[1], 10) : null; }
   function rechnerAntwort(roh, nq) {
     var A = window.AzubiApp;
-    // Urlaub nach Alter — "wie viel urlaub mit 16", Folgefrage "und mit 17?"
+    // Urlaub nach Alter und Tarif — "wie viel urlaub mit 16", "urlaub im
+    // galabau", Folgefragen "und mit 17?" bzw. "und im gemüsebau?"
     var alter = zahlAus(/\bmit (\d{1,2})\b/, nq);
     if (alter === null) alter = zahlAus(/\b(\d{1,2}) jahre/, nq);
     if (alter === null) alter = zahlAus(/\bbin (\d{1,2})\b/, nq);
-    var themaUrlaub = /(urlaub|ferien)/.test(nq) || (kontext && kontext.rechner === "urlaub");
-    if (themaUrlaub && alter !== null && alter >= 13 && alter <= 70) {
-      var u = A.urlaubNachAlter(alter);
-      return {
-        html: "<p>Mit <strong>" + alter + " Jahren</strong> (maßgeblich ist das Alter am 1. Januar des Urlaubsjahres) sind es mindestens <strong>" +
+    var regel = /(galabau|landschaftsbau)/.test(nq) ? "galabau"
+      : /(erwerbsgartenbau|baumschul|friedhof|gemusebau|gemuesebau|obstbau|staude|zierpflanz)/.test(nq) ? "erwerbsgartenbau" : null;
+    var imUrlaubsGespraech = kontext && kontext.rechner === "urlaub";
+    var themaUrlaub = /(urlaub|ferien)/.test(nq) || imUrlaubsGespraech;
+    // Nur kurze Folgefragen („und mit 17?“, „und im GaLaBau?“) übernehmen
+    // Alter bzw. Fachrichtung aus der vorigen Antwort — eine neue, vollständige
+    // Frage zum Urlaub beginnt von vorn.
+    var folgefrage = imUrlaubsGespraech && !/(urlaub|ferien)/.test(nq);
+    if (folgefrage && alter === null && regel) alter = kontext.alter;
+    if (folgefrage && regel === null && alter !== null) regel = kontext.regel || null;
+    if (alter !== null && (alter < 13 || alter > 70)) alter = null;
+    // Nur Mengenfragen rechnen — „Urlaub in der Berufsschulzeit im GaLaBau?“
+    // gehört zur Wissenssuche, nicht zum Rechner.
+    var mengenfrage = /(wie ?viel|wie viele|anspruch|urlaubstag|tage|zusteh|bekomm|hab|steht)/.test(nq);
+    if (themaUrlaub && (alter !== null || (regel && (mengenfrage || folgefrage)))) {
+      var quellenU = [{ text: "Artikel: Urlaub in der Ausbildung", ziel: "#/artikel/urlaub" },
+                      { text: "Urlaub nach Tarif (Nachschlag)", ziel: "#/nachschlag?karte=urlaub-tarif" },
+                      { text: "Urlaubsrechner öffnen", ziel: "#/nachschlag?karte=rechner-urlaub" }];
+      var teilsatz = "Bist du im Kalenderjahr mehr als 6 Monate in der Ausbildung (Beginn vor dem 1. Juli bzw. Ende nach dem 30. Juni), " +
+        "gibt es den vollen Urlaub; sonst ein Zwölftel je vollem Monat.";
+      var html;
+      if (regel && alter !== null) {
+        var t = A.urlaubsanspruch(alter, regel);
+        html = "<p>Im <strong>" + A.esc(t.kurz) + "</strong> sind es mit " + alter + " Jahren (Alter am 1. Januar) <strong>" + t.arbeitstage +
+          " Arbeitstage</strong> Urlaub im Jahr (5-Tage-Woche)" + (regel === "galabau" ? " — wie für alle Altersstufen" : "") +
+          ". Gesetzlich wären es " + t.gesetzJahr + " Arbeitstage. " + teilsatz + "</p>";
+      } else if (regel) {
+        html = regel === "galabau"
+          ? "<p>Im <strong>Garten- und Landschaftsbau</strong> gilt der Tarif GaLaBau: <strong>30 Arbeitstage</strong> Urlaub im Jahr für alle Azubis, unabhängig vom Alter. " + teilsatz + "</p>"
+          : "<p>In den Fachrichtungen des <strong>Erwerbsgartenbaus</strong> (Baumschule, Friedhofsgärtnerei, Gemüsebau, Obstbau, Staudengärtnerei, Zierpflanzenbau) gilt der Tarif Erwerbsgartenbau BW: " +
+            "ab 18 Jahren <strong>24 Arbeitstage</strong>, für Jugendliche nach JArbSchG 25 (unter 16), 23 (16) bzw. 21 (17) Arbeitstage — Alter am 1. Januar. " + teilsatz + "</p>";
+        html += "<p class=\"bw-klein\">Der Tarif gilt, wenn er auf das Ausbildungsverhältnis anwendbar ist (Tarifbindung oder Verweis im Vertrag); sonst der gesetzliche Mindesturlaub.</p>";
+      } else {
+        var u = A.urlaubNachAlter(alter);
+        html = "<p>Mit <strong>" + alter + " Jahren</strong> (maßgeblich ist das Alter am 1. Januar des Urlaubsjahres) sind es mindestens <strong>" +
           u.werktage + " Werktage</strong> Urlaub — das entspricht " + u.arbeitstage + " Arbeitstagen in der 5-Tage-Woche. Grundlage: " +
-          A.fmtInline(u.grundlage) + ". Tarifverträge geben oft mehr.</p>",
-        quellen: [{ text: "Artikel: Urlaub in der Ausbildung", ziel: "#/artikel/urlaub" },
-                  { text: "Urlaubsrechner öffnen", ziel: "#/nachschlag?karte=rechner-urlaub" }],
-        folgefragen: ["Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?", "Was passiert mit meinem Urlaub, wenn ich im Urlaub krank werde?"],
-        rechner: "urlaub", artikelId: "urlaub", titel: "Urlaub in der Ausbildung"
+          A.fmtInline(u.grundlage) + ".</p>" +
+          "<p>Im Gartenbau gilt je nach Fachrichtung mehr: <strong>Tarif GaLaBau 30 Arbeitstage</strong> für alle, Tarif Erwerbsgartenbau " +
+          A.urlaubsanspruch(alter, "erwerbsgartenbau").arbeitstage + " Arbeitstage in deinem Alter.</p>";
+      }
+      return {
+        html: html, quellen: quellenU,
+        folgefragen: regel
+          ? ["Bekomme ich im ersten Ausbildungsjahr schon vollen Urlaub?", "Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?"]
+          : ["Wie viel Urlaub habe ich im Garten- und Landschaftsbau?", "Darf mein Betrieb Urlaub während der Berufsschulzeit anordnen?"],
+        rechner: "urlaub", artikelId: "urlaub", titel: "Urlaub in der Ausbildung",
+        urlaub: { alter: alter, regel: regel }
       };
     }
     // Mindestvergütung — "mindestvergütung 2. lehrjahr (beginn 2025)"
@@ -632,7 +669,8 @@
       /(^|\s)(wie|was|wer|wann|wo|warum|darf|durfen|muss|mussen|kann|konnen|gilt|ist|sind|mit|bei|beim|fur|ohne|auch)(\s|$)/.test(nq);
   }
   function kontextSetzen(a) {
-    kontext = { artikelId: a.artikelId || null, titel: a.titel || "", stichworte: a.stichworte || "", rechner: a.rechner || null };
+    kontext = { artikelId: a.artikelId || null, titel: a.titel || "", stichworte: a.stichworte || "", rechner: a.rechner || null,
+      alter: a.urlaub ? a.urlaub.alter : null, regel: a.urlaub ? a.urlaub.regel : null };
   }
 
   /* ---------------- Antwortsynthese -------------------------------- */

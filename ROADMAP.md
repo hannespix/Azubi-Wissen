@@ -781,6 +781,45 @@ immer verlinken; Querlinks zwischen Artikeln.
   Checklisten-Punkte verlinken Förderwege und Modelle. Tests: mini_d5
   (14) + smoke_d2/mini_d1/G2/R4 grün. *(PR #29)*
 
+## Tranche S53: Urlaub nach Fachrichtung und Tarif — Auftrag 09.12.2026
+
+> „Urlaubsansprüche bitte je nach Fachrichtungen und Tarifverträgen im Tool
+> berücksichtigen! Z. B. gilt im GaLaBau-Tarif 30 Urlaubstage für alle und ab
+> 6 Monaten in einem Betrieb immer voller Urlaubsanspruch.“
+
+- **S53 Urlaub je Fachrichtung** ✅ — Grundlage sind die Urlaubstabellen
+  der Regierungspräsidien (`formulare/urlaubstabelle-*.pdf`) und deren
+  Vergütungstabelle für die Zuordnung: **Garten- und Landschaftsbau →
+  Tarif GaLaBau** (30 Arbeitstage für alle Altersstufen); **Baumschule,
+  Friedhofsgärtnerei, Gemüsebau, Obstbau, Staudengärtnerei, Zierpflanzenbau
+  → Tarif Erwerbsgartenbau BW** (Manteltarifvertrag 22.07.1996: ab 18
+  Jahren 24 Arbeitstage bzw. 28 Werktage, Jugendliche nach JArbSchG).
+  **Mehr als 6 Monate im Kalenderjahr** (Beginn vor dem 1.7. bzw. Ende nach
+  dem 30.6.) → voller Jahresurlaub, sonst Teilurlaub nach Tabelle (ein
+  Zwölftel je vollem Monat, ab ½ Tag aufgerundet).
+  - **Rechenkern** in `app.js` (`URLAUB_REGELN`, `urlaubsanspruch`,
+    `urlaubRegelFuer`, `volleMonateImJahr`) mit den Tabellenwerten — eine
+    Quelle für Rechner und Assistent.
+  - **Urlaubsrechner:** Fachrichtung (Tarif) aus `berufe.js`, optional
+    Ausbildungsbeginn und -ende für das Eintritts- und Austrittsjahr. Er
+    nennt den Vergleich zum Gesetz und die GaLaBau-Sonderregeln
+    (früherer Arbeitgeber, Ausscheiden durch eigenes Verschulden).
+  - **Nachschlag:** neue Karte „Urlaub nach Tarif — Gärtner/in je
+    Fachrichtung“ mit Jahres- und Teilurlaub-Tabelle. Karten können jetzt
+    mehrere Tabellen tragen (`tabellen`, mit Zwischentitel).
+  - **Artikel „Urlaub“:** neuer Abschnitt „Urlaub nach Tarif — die
+    Fachrichtung entscheidet“, angepasste Fakten und drei FAQs; **Glossar**
+    „Teilurlaub“; **Checkliste** Vertragsprüfung prüft Urlaub nach Tarif der
+    Fachrichtung; Quellen mit Stand (02/2024, 09/2009).
+  - **Assistent:** beantwortet „Wie viel Urlaub im GaLaBau?“, Alter +
+    Fachrichtung und kurze Folgefragen („und im Gemüsebau?“); andere
+    Urlaubsfragen mit Fachrichtung („Urlaub in der Berufsschulzeit im
+    GaLaBau?“) gehen weiter an die Wissenssuche.
+  - Tests: mini_s53 (32 — Tabellenwerte, Rechner, Karte, Suche, Artikel,
+    Assistent, Rundgang über 15 Seiten), Selbsttests Aktualitätsprüfung
+    22/22 und Zugangsschutz 11/11, `check_offline`, `pdf_metadaten` grün.
+    Suchindex 709 Einträge.
+
 ## Tranche S52: Login vorerst aus — Auftrag 02.11.2026
 
 > „Aber es soll doch immer automatisch per GitHub Actions einen Page-Deploy
